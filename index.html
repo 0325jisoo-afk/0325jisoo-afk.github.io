@@ -7,6 +7,8 @@
 <meta name="description" content="광주 무등산 자락, 송지수힐링하우스 1:1 자연치유 상담, 오직 60년 국산 편백으로 짓는 황후편백가구와 황후사우나, 휘림닥터 천연미네랄 항균수.">
 <title>송지수힐링하우스 · 황후편백 · 휘림 | WHIRIM Dr.</title>
 <link rel="canonical" href="https://whirim.com/">
+<link rel="alternate" hreflang="ko" href="https://whirim.com/">
+<link rel="alternate" hreflang="en" href="https://whirim.com/en/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="휘림 Whirim">
 <meta property="og:locale" content="ko_KR">
@@ -82,6 +84,7 @@ button{font:inherit;color:inherit}
   border-bottom:1px solid var(--line);
 }
 .topbar-in{
+  position:relative;
   display:flex;align-items:center;justify-content:space-between;gap:1rem;
   min-height:64px;min-width:0;
 }
@@ -90,7 +93,7 @@ button{font:inherit;color:inherit}
   letter-spacing:.12em;color:var(--char);white-space:nowrap;line-height:1;
   padding:.3rem 0;
 }
-.nav{display:flex;align-items:center;gap:clamp(1rem,2.4vw,2rem)}
+.nav{display:flex;align-items:center;gap:clamp(1rem,2.4vw,2rem);margin-left:auto}
 .nav a{
   font-size:.86rem;letter-spacing:.03em;color:var(--char-70);
   padding:.5rem .05rem;position:relative;white-space:nowrap;transition:color .25s;
@@ -102,15 +105,31 @@ button{font:inherit;color:inherit}
 }
 .nav a:hover,.nav a:focus-visible{color:var(--char)}
 .nav a:hover::after,.nav a:focus-visible::after{transform:scaleX(1)}
+
+/* ── 언어 전환 KO | EN ─────────────────────────────── */
+.lang{
+  display:inline-flex;align-items:center;gap:.4rem;flex:none;
+  font-family:var(--latin);font-size:.72rem;letter-spacing:.16em;line-height:1;
+  white-space:nowrap;
+}
+.lang a{color:var(--char-70);padding:.5rem .05rem;transition:color .25s}
+.lang a:hover,.lang a:focus-visible{color:var(--char)}
+.lang a[aria-current="page"]{color:var(--char);font-weight:600}
+.lang .sep{font-size:.66rem;color:var(--char);opacity:.25;transform:translateY(-.04em)}
+@media(max-width:760px){
+  html[lang="en"] .nav{gap:.9rem}
+  html[lang="en"] .nav a{font-size:.8rem}
+}
 @media(max-width:660px){
   .topbar-in{
     flex-direction:column;justify-content:center;gap:0;
     min-height:0;padding:.55rem 0 .25rem;
   }
   .brandmark{font-size:1.02rem;letter-spacing:.14em}
-  .nav{gap:1.15rem;max-width:100%;flex-wrap:wrap;justify-content:center}
+  .nav{gap:1.15rem;max-width:100%;flex-wrap:wrap;justify-content:center;margin-left:0}
   .nav a{font-size:.8rem;padding:.3rem .05rem}
   .nav a::after{bottom:.1rem}
+  .lang{position:absolute;top:.62rem;right:0;font-size:.68rem}
 }
 @media(max-width:360px){
   .brandmark{font-size:.94rem}
@@ -690,6 +709,11 @@ section{position:relative}
       <a href="#whirim">휘림</a>
       <a href="#lab">연구실</a>
     </nav>
+    <div class="lang" role="group" aria-label="언어 선택 Language">
+      <a href="/" hreflang="ko" lang="ko" aria-current="page">KO</a>
+      <span class="sep" aria-hidden="true">|</span>
+      <a href="/en/" hreflang="en" lang="en">EN</a>
+    </div>
   </div>
 </header>
 
