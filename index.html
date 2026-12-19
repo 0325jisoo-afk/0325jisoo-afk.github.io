@@ -362,6 +362,9 @@ section{position:relative}
 .credit-list b{font-weight:600;font-family:var(--serif);letter-spacing:-.01em;color:var(--char)}
 .credit-list em{font-style:normal;color:var(--char-70);font-size:.86rem;display:block;line-height:1.72;margin-top:.15rem}
 .pval{font-family:var(--latin);letter-spacing:.02em;color:var(--char)}
+.credit-list a.ext{color:var(--char);border-bottom:1px solid var(--line-2);padding-bottom:.1rem;transition:border-color .25s,color .25s}
+.credit-list a.ext:hover,.credit-list a.ext:focus-visible{border-color:var(--char);color:var(--sage)}
+.credit-list a.ext .arw{display:inline-block;margin-left:.32em;font-family:var(--latin);font-size:.78em;line-height:1;color:var(--sage);transform:translateY(-.06em)}
 @media(min-width:760px){
   .credit-list{grid-template-columns:1fr 1fr;column-gap:2.4rem}
   .credit-list li:last-child:nth-child(odd){grid-column:1 / -1}
@@ -909,6 +912,13 @@ html[lang="ja"] .lang .sep{font-size:.56rem}
             <div>
               <b>조선대학교 평생교육원 '사람을 살리는 대체의학' 강의</b>
               <em>지역 사회를 위한 대체의학 강좌 진행</em>
+            </div>
+          </li>
+          <li>
+            <span class="k">H</span>
+            <div>
+              <b><a class="ext" href="https://edu.gwangsan.go.kr/teacher/teacher.cs?act=view&amp;teacherId=442" target="_blank" rel="noopener">광산구 평생학습 포털 ‘배우랑께’ 공식 등록 강사<span class="arw" aria-hidden="true">↗</span></a></b>
+              <em>광산구 평생학습포털 ‘배우랑께’ 강사 현황 공식 등록 · 건강강의 분야</em>
             </div>
           </li>
         </ul>

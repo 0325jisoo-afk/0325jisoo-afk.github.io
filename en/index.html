@@ -362,6 +362,9 @@ section{position:relative}
 .credit-list b{font-weight:600;font-family:var(--serif);letter-spacing:-.01em;color:var(--char)}
 .credit-list em{font-style:normal;color:var(--char-70);font-size:.86rem;display:block;line-height:1.72;margin-top:.15rem}
 .pval{font-family:var(--latin);letter-spacing:.02em;color:var(--char)}
+.credit-list a.ext{color:var(--char);border-bottom:1px solid var(--line-2);padding-bottom:.1rem;transition:border-color .25s,color .25s}
+.credit-list a.ext:hover,.credit-list a.ext:focus-visible{border-color:var(--char);color:var(--sage)}
+.credit-list a.ext .arw{display:inline-block;margin-left:.32em;font-family:var(--latin);font-size:.78em;line-height:1;color:var(--sage);transform:translateY(-.06em)}
 @media(min-width:760px){
   .credit-list{grid-template-columns:1fr 1fr;column-gap:2.4rem}
   .credit-list li:last-child:nth-child(odd){grid-column:1 / -1}
@@ -910,6 +913,13 @@ html[lang="ja"] .lang .sep{font-size:.56rem}
             <div>
               <b>Lecturer, Chosun University Lifelong Education Center — 'Alternative Medicine That Saves Lives'</b>
               <em>An alternative medicine course for the local community</em>
+            </div>
+          </li>
+          <li>
+            <span class="k">H</span>
+            <div>
+              <b><a class="ext" href="https://edu.gwangsan.go.kr/teacher/teacher.cs?act=view&amp;teacherId=442" target="_blank" rel="noopener">Gwangsan-gu Lifelong Learning Portal — Registered Lecturer<span class="arw" aria-hidden="true">↗</span></a></b>
+              <em>Officially listed in the Gwangsan-gu lifelong learning portal's lecturer directory — health lectures</em>
             </div>
           </li>
         </ul>
