@@ -323,14 +323,17 @@ section{position:relative}
   padding:1.02rem 0;border-bottom:1px solid var(--line);
 }
 .consult .no{
+  grid-column:1;grid-row:1;
   font-family:var(--latin);font-size:.78rem;color:var(--sage);
   letter-spacing:.1em;line-height:2.1;
 }
 .consult strong{
+  grid-column:2;
   font-family:var(--serif);font-weight:600;font-size:1.02rem;
   display:block;letter-spacing:-.01em;color:var(--char);
+  word-break:keep-all;overflow-wrap:break-word;
 }
-.consult span{grid-column:2;font-size:.88rem;color:var(--char-70);line-height:1.75}
+.consult li > span:not(.no){grid-column:2;font-size:.88rem;color:var(--char-70);line-height:1.75}
 
 .credit{
   margin-top:clamp(3rem,6vw,4.6rem);padding-top:clamp(1.9rem,4vw,2.6rem);
@@ -820,8 +823,8 @@ html[lang="ja"] .lang .sep{font-size:.56rem}
             그 효과를 학술 논문으로 검증해 발표했습니다.
           </p>
           <p class="body">
-            매일 무등산을 걷고 기도하는 오래된 습관처럼, 상담은 예약제 1:1 자연치유 상담으로 진행합니다.
-            방문하신 분의 이야기를 듣고 필요한 방법을 함께 정리합니다.
+            매일 무등산을 걷고 기도하는 정성으로 한 분 한 분을 맞이합니다.
+            상담은 온전히 집중할 수 있도록 1:1 예약제로 진행하며, 지금의 몸에 꼭 맞는 회복의 길을 함께 정리합니다.
           </p>
           <div class="btn-row">
             <a class="btn btn-dark" href="https://blog.naver.com/0325jisoo">블로그로 상담 문의 <span class="arw">→</span></a>

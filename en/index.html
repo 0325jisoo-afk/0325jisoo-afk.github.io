@@ -323,14 +323,17 @@ section{position:relative}
   padding:1.02rem 0;border-bottom:1px solid var(--line);
 }
 .consult .no{
+  grid-column:1;grid-row:1;
   font-family:var(--latin);font-size:.78rem;color:var(--sage);
   letter-spacing:.1em;line-height:2.1;
 }
 .consult strong{
+  grid-column:2;
   font-family:var(--serif);font-weight:600;font-size:1.02rem;
   display:block;letter-spacing:-.01em;color:var(--char);
+  word-break:keep-all;overflow-wrap:break-word;
 }
-.consult span{grid-column:2;font-size:.88rem;color:var(--char-70);line-height:1.75}
+.consult li > span:not(.no){grid-column:2;font-size:.88rem;color:var(--char-70);line-height:1.75}
 
 .credit{
   margin-top:clamp(3rem,6vw,4.6rem);padding-top:clamp(1.9rem,4vw,2.6rem);
@@ -820,8 +823,9 @@ html[lang="ja"] .lang .sep{font-size:.56rem}
             for those who suffer from cold sensitivity, and verified its effects in a published academic paper.
           </p>
           <p class="body">
-            Like her long-kept habit of walking Mt. Mudeung and praying each morning, consultations follow a steady rhythm:
-            one-to-one natural healing, by appointment. We listen to your story and, together, set out the care you need.
+            With the devotion she brings to walking Mt. Mudeung and praying each morning, she welcomes each person one by one.
+            Consultations are one-to-one and by appointment, so you can give them your full attention — and together we
+            set out a path to recovery that fits the body you have now.
           </p>
           <div class="btn-row">
             <a class="btn btn-dark" href="sms:+821094528268?body=%5BSong%20Ji-Soo%20Healing%20House%20%C2%B7%201%3A1%20Natural%20Healing%20Consultation%5D%20">Text for a 1:1 Consultation <span class="arw">→</span></a>

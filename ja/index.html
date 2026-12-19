@@ -323,14 +323,17 @@ section{position:relative}
   padding:1.02rem 0;border-bottom:1px solid var(--line);
 }
 .consult .no{
+  grid-column:1;grid-row:1;
   font-family:var(--latin);font-size:.78rem;color:var(--sage);
   letter-spacing:.1em;line-height:2.1;
 }
 .consult strong{
+  grid-column:2;
   font-family:var(--serif);font-weight:600;font-size:1.02rem;
   display:block;letter-spacing:-.01em;color:var(--char);
+  word-break:keep-all;overflow-wrap:break-word;
 }
-.consult span{grid-column:2;font-size:.88rem;color:var(--char-70);line-height:1.75}
+.consult li > span:not(.no){grid-column:2;font-size:.88rem;color:var(--char-70);line-height:1.75}
 
 .credit{
   margin-top:clamp(3rem,6vw,4.6rem);padding-top:clamp(1.9rem,4vw,2.6rem);
@@ -837,8 +840,8 @@ html[lang="ja"] .lang .sep{font-size:.56rem}
             その効果を学術論文で検証して発表しました。
           </p>
           <p class="body">
-            毎朝、無等山を歩いて祈るという長年の習慣と同じように、カウンセリングは予約制の1:1 自然治癒カウンセリングで行います。
-            お越しくださった方のお話を伺い、必要な方法をともに整えます。
+            毎朝、無等山を歩いて祈るその真心で、お一人おひとりを迎えます。
+            しっかりと向き合えるよう、カウンセリングは1:1の予約制で行い、いまの体に合った回復の道をともに整えます。
           </p>
           <div class="btn-row">
             <a class="btn btn-dark" href="sms:+821094528268?body=%E3%80%90%E3%82%BD%E3%83%B3%E3%83%BB%E3%82%B8%E3%82%B9%20%E3%83%92%E3%83%BC%E3%83%AA%E3%83%B3%E3%82%B0%E3%83%8F%E3%82%A6%E3%82%B9%E3%83%BB1%3A1%20%E8%87%AA%E7%84%B6%E6%B2%BB%E7%99%92%E3%82%AB%E3%82%A6%E3%83%B3%E3%82%BB%E3%83%AA%E3%83%B3%E3%82%B0%E3%80%91%20">1:1 カウンセリングを申し込む <span class="arw">→</span></a>
