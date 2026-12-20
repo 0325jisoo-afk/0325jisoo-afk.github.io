@@ -1482,15 +1482,12 @@ html[lang="ja"] .lang .sep{font-size:.56rem}
     return ok;
   }
   function showDone(btn){
-    if(!btn.getAttribute('data-label')) btn.setAttribute('data-label', btn.textContent);
-    btn.style.minWidth = btn.offsetWidth + 'px';
     btn.textContent = btn.getAttribute('data-done');
     btn.classList.add('done');
     clearTimeout(btn._copyTimer);
     btn._copyTimer = setTimeout(function(){
       btn.textContent = btn.getAttribute('data-label');
       btn.classList.remove('done');
-      btn.style.minWidth = '';
     }, 2000);
   }
   function copy(text, cb){
@@ -1501,6 +1498,12 @@ html[lang="ja"] .lang .sep{font-size:.56rem}
     }
   }
   btns.forEach(function(btn){
+    var label = btn.textContent;
+    btn.setAttribute('data-label', label);
+    btn.textContent = btn.getAttribute('data-done');
+    var wDone = btn.offsetWidth;
+    btn.textContent = label;
+    btn.style.minWidth = Math.max(wDone, btn.offsetWidth) + 'px';
     btn.addEventListener('click', function(){
       copy(btn.getAttribute('data-copy') || '', function(ok){
         if(ok) showDone(btn);
