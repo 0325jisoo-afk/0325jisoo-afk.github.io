@@ -674,6 +674,19 @@ section{position:relative}
 .f-info b{font-weight:600;color:var(--char)}
 .f-info a{color:var(--char);border-bottom:1px solid var(--line-2);padding-bottom:.1rem;transition:border-color .25s,color .25s}
 .f-info a:hover{border-color:var(--char);color:var(--sage)}
+.f-tel{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .55rem}
+.f-copy-num{
+  appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;justify-content:center;
+  font-family:inherit;font-size:.68rem;letter-spacing:.04em;line-height:1.4;
+  color:var(--char-70);background:transparent;
+  border:1px solid var(--line-2);border-radius:999px;
+  padding:.12rem .55rem;min-height:24px;white-space:nowrap;cursor:pointer;
+  transition:border-color .25s,color .25s;
+}
+.f-copy-num:hover{border-color:var(--char);color:var(--char)}
+.f-copy-num:focus-visible{outline:1px solid var(--sage);outline-offset:2px}
+.f-copy-num.done{color:var(--sage);border-color:var(--sage-30)}
+@media(max-width:680px){.f-copy-num{min-height:28px;padding:.16rem .62rem}}
 .f-wordmark{
   font-family:var(--latin);font-weight:500;
   font-size:clamp(1.7rem,5.4vw,2.6rem);letter-spacing:.1em;line-height:1;
@@ -1385,7 +1398,7 @@ html[lang="ja"] .lang .sep{font-size:.56rem}
       <div class="f-info">
         <p><b>暉林（whirim）</b> · 事業者登録番号 <b>837-08-03050</b> · 代表 <b>ソン・ジス</b></p>
         <p>韓国・光州 無等山の麓</p>
-        <p><a href="sms:+821094528268?body=%E3%80%90%E3%82%BD%E3%83%B3%E3%83%BB%E3%82%B8%E3%82%B9%20%E3%83%92%E3%83%BC%E3%83%AA%E3%83%B3%E3%82%B0%E3%83%8F%E3%82%A6%E3%82%B9%E3%83%BB%E6%9A%89%E6%9E%97%20%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%80%91%20">SMS</a> / <a href="tel:+821094528268">Tel: +82-10-9452-8268</a></p>
+        <p class="f-tel"><a href="sms:+821094528268?body=%E3%80%90%E3%82%BD%E3%83%B3%E3%83%BB%E3%82%B8%E3%82%B9%20%E3%83%92%E3%83%BC%E3%83%AA%E3%83%B3%E3%82%B0%E3%83%8F%E3%82%A6%E3%82%B9%E3%83%BB%E6%9A%89%E6%9E%97%20%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%80%91%20">SMS</a> / <a href="tel:+821094528268">Tel: +82-10-9452-8268</a><button class="f-copy-num" type="button" data-copy="+82-10-9452-8268" data-done="コピーしました" aria-live="polite">番号をコピー</button></p>
       </div>
       <p class="f-wordmark">WHIRIM&nbsp;Dr.</p>
     </div>
@@ -1449,6 +1462,50 @@ html[lang="ja"] .lang .sep{font-size:.56rem}
   });
   document.querySelectorAll('[data-tab]').forEach(function(a){
     a.addEventListener('click', function(){ show(parseInt(a.getAttribute('data-tab'), 10)); });
+  });
+})();
+
+/* 電話番号をコピー */
+(function(){
+  var btns = document.querySelectorAll('.f-copy-num');
+  if(!btns.length) return;
+  function fallback(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly','');
+    ta.style.position='fixed';ta.style.top='-1000px';ta.style.opacity='0';
+    document.body.appendChild(ta);
+    ta.focus();ta.select();
+    var ok = false;
+    try{ ok = document.execCommand('copy'); }catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function showDone(btn){
+    if(!btn.getAttribute('data-label')) btn.setAttribute('data-label', btn.textContent);
+    btn.style.minWidth = btn.offsetWidth + 'px';
+    btn.textContent = btn.getAttribute('data-done');
+    btn.classList.add('done');
+    clearTimeout(btn._copyTimer);
+    btn._copyTimer = setTimeout(function(){
+      btn.textContent = btn.getAttribute('data-label');
+      btn.classList.remove('done');
+      btn.style.minWidth = '';
+    }, 2000);
+  }
+  function copy(text, cb){
+    if(navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(text).then(function(){ cb(true); }, function(){ cb(fallback(text)); });
+    }else{
+      cb(fallback(text));
+    }
+  }
+  btns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      copy(btn.getAttribute('data-copy') || '', function(ok){
+        if(ok) showDone(btn);
+      });
+    });
   });
 })();
 </script>
