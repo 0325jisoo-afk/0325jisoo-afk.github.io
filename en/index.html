@@ -709,6 +709,14 @@ section{position:relative}
   font-size:clamp(1.7rem,5.4vw,2.6rem);letter-spacing:.1em;line-height:1;
   color:var(--char);white-space:nowrap;
 }
+.f-mark{display:flex;align-items:center;gap:clamp(.55rem,1.5vw,.85rem);flex:0 0 auto}
+.f-seal{
+  display:inline-block;writing-mode:vertical-rl;text-orientation:upright;
+  font-family:'Noto Serif KR','Gowun Batang','Songti TC','SimSun',serif;
+  font-weight:600;font-size:clamp(.86rem,2vw,.98rem);line-height:1.08;letter-spacing:.04em;
+  color:#8B3A2E;border:1px solid #8B3A2E;border-radius:2px;
+  padding:.3em .26em;background:transparent;text-align:center;flex:0 0 auto;
+}
 .f-copy{margin-top:1.1rem;font-size:.78rem;color:var(--char-70);line-height:1.8}
 
 /* ── 모바일 하단 바 ────────────────────────────────── */
@@ -1406,7 +1414,10 @@ html[lang="ja"] .lang .sep{font-size:.56rem}
         <p class="f-addr">50, Uijae-ro 109beon-gil, Dong-gu, Gwangju (Revelity Townhouse)<br>Foot of Mt. Mudeung · By Appointment Only</p>
         <p class="f-tel"><a href="tel:+82624128268">Call: +82-62-412-8268</a><button class="f-copy-num" type="button" data-copy="+82-62-412-8268" data-done="Copied" aria-live="polite">Copy number</button></p>
       </div>
-      <p class="f-wordmark">WHIRIM&nbsp;Dr.</p>
+      <div class="f-mark">
+        <p class="f-wordmark">WHIRIM&nbsp;Dr.</p>
+        <span class="f-seal" aria-label="暉林">暉林</span>
+      </div>
     </div>
 
     <p class="f-copy">
