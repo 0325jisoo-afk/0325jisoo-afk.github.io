@@ -732,6 +732,79 @@ section{position:relative}
 }
 html[lang="ja"] .lang{letter-spacing:.06em}
 html[lang="ja"] .lang .sep{font-size:.56rem}
+
+/* ── 수상·특허 증빙 팝업 ─────────────────────────────── */
+.pill-btn{
+  appearance:none;-webkit-appearance:none;font-family:inherit;
+  display:inline-flex;align-items:center;gap:.42em;cursor:pointer;
+  font-size:.8rem;letter-spacing:.02em;line-height:1.5;
+  color:var(--sage);background:rgba(255,255,255,.6);
+  border:1px solid var(--sage-30);border-radius:999px;padding:.32rem .8rem;
+  transition:border-color .25s,color .25s,background .25s;
+}
+.pill-btn::after{
+  content:"↗";font-family:var(--latin);font-size:.86em;line-height:1;
+  color:var(--sage-70);transform:translateY(-.04em);
+  transition:transform .25s,color .25s;
+}
+.pill-btn:hover,.pill-btn:focus-visible{border-color:var(--char);color:var(--char);background:#fff}
+.pill-btn:hover::after,.pill-btn:focus-visible::after{color:var(--char);transform:translate(.12em,-.12em)}
+.pill-btn:focus-visible{outline:1px solid var(--sage);outline-offset:2px}
+body.cert-open{overflow:hidden}
+.cert-modal{
+  position:fixed;inset:0;z-index:100;
+  display:flex;align-items:center;justify-content:center;
+  padding:clamp(.8rem,3vw,2rem);
+}
+.cert-modal[hidden]{display:none}
+.cert-backdrop{
+  position:absolute;inset:0;background:rgba(34,33,30,.56);
+  -webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);
+}
+.cert-dialog{
+  position:relative;width:min(100%,680px);
+  max-height:calc(100vh - 1.6rem);max-height:calc(100dvh - 1.6rem);
+  overflow-y:auto;overscroll-behavior:contain;
+  background:var(--cream);border:1px solid rgba(255,255,255,.6);border-radius:2px;
+  box-shadow:0 24px 60px rgba(34,33,30,.28),0 2px 8px rgba(34,33,30,.12);
+  padding:clamp(2.3rem,4.5vw,2.9rem) clamp(1.15rem,4vw,2.6rem) clamp(1.5rem,4vw,2.4rem);
+  text-align:center;color:var(--char);
+  animation:certIn .28s cubic-bezier(.2,.7,.2,1);
+}
+@keyframes certIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.cert-dialog{animation:none}}
+.cert-close{
+  position:absolute;top:.45rem;right:.45rem;width:44px;height:44px;
+  display:flex;align-items:center;justify-content:center;
+  appearance:none;-webkit-appearance:none;background:transparent;border:0;cursor:pointer;
+  font-family:var(--sans);font-size:1.5rem;font-weight:300;line-height:1;color:var(--char-70);
+  transition:color .2s;
+}
+.cert-close:hover{color:var(--char)}
+.cert-close:focus-visible{outline:1px solid var(--sage);outline-offset:-4px}
+.cert-title{
+  font-family:var(--serif);font-weight:600;
+  font-size:clamp(1.14rem,2.9vw,1.5rem);letter-spacing:-.01em;line-height:1.5;
+  color:var(--char);padding:0 1.5rem;
+}
+.cert-desc{
+  margin:.8rem auto 1.5rem;max-width:34em;
+  font-size:.88rem;line-height:1.85;color:var(--char-70);word-break:keep-all;
+}
+.cert-frame{
+  display:inline-block;max-width:100%;padding:clamp(7px,1.3vw,12px);background:#fff;
+  border:1px solid var(--line);border-radius:1px;
+  box-shadow:0 12px 28px rgba(34,33,30,.11),0 1px 3px rgba(34,33,30,.08);
+}
+.cert-frame img{
+  display:block;width:auto;height:auto;max-width:100%;max-height:58vh;
+  margin:0 auto;object-fit:contain;
+}
+@media(max-width:520px){
+  .cert-close{top:.2rem;right:.2rem}
+  .cert-title{padding:0 1.2rem}
+  .cert-desc{font-size:.85rem;margin-bottom:1.2rem}
+}
 </style>
 <script type="application/ld+json">
 {
@@ -979,14 +1052,14 @@ html[lang="ja"] .lang .sep{font-size:.56rem}
             <p class="body">
               Hinoki cypress has a fine grain and a fragrance that lingers — a wood well suited to furniture your hands touch
               and your body leans on every day. Guided by its grain, master artisans shape each piece by hand, and through our
-              factory-direct store we take responsibility from cutting and assembly to freight delivery and installation.
+              selling factory-direct, we take responsibility from cutting and assembly to freight delivery and installation.
               From the Amethyst Cypress Bed to the Germanium Bed, Red Clay Bed and Water-Heated Bed,
               every piece is shaped by the same hands.
             </p>
             <div class="pill-row">
               <span class="pill">60-Year Korean Hinoki Cypress</span>
               <span class="pill">Handcrafted by Master Artisans</span>
-              <span class="pill">Factory-Direct Store</span>
+              <span class="pill">Factory-Direct</span>
             </div>
           </div>
 
@@ -1010,9 +1083,9 @@ html[lang="ja"] .lang .sep{font-size:.56rem}
                 it received the <strong>Gold Prize</strong> and the <strong>Taiwan Invention Association Award (TIIIA)</strong> together.
               </p>
               <div class="pill-row">
-                <span class="pill">World Women's Invention Exposition (KIWIE) Gold Prize</span>
-                <span class="pill">Taiwan Invention Association Award (TIIIA)</span>
-                <span class="pill">Patent No. 10-1688616</span>
+                <button type="button" class="pill pill-btn" data-cert="kiwie">World Women's Invention Exposition (KIWIE) Gold Prize</button>
+                <button type="button" class="pill pill-btn" data-cert="tiia">Taiwan Invention Association Award (TIIIA)</button>
+                <button type="button" class="pill pill-btn" data-cert="patent">Patent No. 10-1688616</button>
               </div>
             </div>
           </div>
@@ -1382,6 +1455,17 @@ html[lang="ja"] .lang .sep{font-size:.56rem}
   <a href="tel:+82624128268">Call Us</a>
 </div>
 
+<!-- Award · patent certificate modal -->
+<div class="cert-modal" id="cert-modal" hidden>
+  <div class="cert-backdrop" data-cert-close></div>
+  <div class="cert-dialog" role="dialog" aria-modal="true" aria-labelledby="cert-title" aria-describedby="cert-desc" tabindex="-1">
+    <button type="button" class="cert-close" aria-label="Close" data-cert-close>×</button>
+    <h3 class="cert-title" id="cert-title"></h3>
+    <p class="cert-desc" id="cert-desc"></p>
+    <div class="cert-frame"><img id="cert-img" src="../img/award-kiwie.jpg" alt="" width="900" height="1194" decoding="async"></div>
+  </div>
+</div>
+
 <script>
 (function(){
   var rv = document.querySelectorAll('.rv');
@@ -1476,6 +1560,80 @@ html[lang="ja"] .lang .sep{font-size:.56rem}
         if(ok) showDone(btn);
       });
     });
+  });
+})();
+
+/* 수상·특허 증빙 팝업 */
+(function(){
+  var CERTS = {
+    "kiwie": {
+      "title": "World Women's Invention Exposition (KIWIE) Gold Prize",
+      "desc": "At the Korea International Women's Invention Exposition (KIWIE) in Seoul, May 2015 — hosted by the Korean Intellectual Property Office and organized by the Korea Women Inventors Association — the Jewelry-attached dome-shaped heating device for the whole body (Jewelry tree) received the Gold Prize.",
+      "img": "../img/award-kiwie.jpg",
+      "w": 900,
+      "h": 1194,
+      "alt": "KIWIE 2015 GOLD PRIZE certificate — SONG JI SOO (Song Ji Soo Healing House)"
+    },
+    "tiia": {
+      "title": "Taiwan Invention Association Award (TIIIA)",
+      "desc": "At KIWIE 2015, the Taiwan Invention & Innovation Industry Association (TIIIA) presented the TIIIA Outstanding Diploma.",
+      "img": "../img/award-tiia.jpg",
+      "w": 960,
+      "h": 720,
+      "alt": "TIIIA OUTSTANDING DIPLOMA — Presented to Song Ji-Soo"
+    },
+    "patent": {
+      "title": "Patent No. 10-1688616",
+      "desc": "Filed March 20, 2015 · Registered December 15, 2016. Title of the invention: Jewelry-attached dome-shaped heating device for the whole body. Patentee and inventor: Song Ji-Soo.",
+      "img": "../img/patent-1688616.jpg",
+      "w": 900,
+      "h": 1200,
+      "alt": "Certificate of Patent No. 10-1688616 — Jewelry-attached dome-shaped heating device for the whole body"
+    }
+  };
+  var modal = document.getElementById('cert-modal');
+  if(!modal) return;
+  var dialog = modal.querySelector('.cert-dialog');
+  var titleEl = document.getElementById('cert-title');
+  var descEl = document.getElementById('cert-desc');
+  var imgEl = document.getElementById('cert-img');
+  var closeBtn = modal.querySelector('.cert-close');
+  var lastFocus = null;
+  function open(key){
+    var d = CERTS[key];
+    if(!d) return;
+    titleEl.textContent = d.title;
+    descEl.textContent = d.desc;
+    imgEl.width = d.w; imgEl.height = d.h;
+    imgEl.alt = d.alt;
+    imgEl.src = d.img;
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    document.body.classList.add('cert-open');
+    closeBtn.focus();
+  }
+  function close(){
+    if(modal.hidden) return;
+    modal.hidden = true;
+    document.body.classList.remove('cert-open');
+    if(lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+  }
+  document.querySelectorAll('[data-cert]').forEach(function(btn){
+    btn.addEventListener('click', function(){ open(btn.getAttribute('data-cert')); });
+  });
+  modal.querySelectorAll('[data-cert-close]').forEach(function(el){
+    el.addEventListener('click', close);
+  });
+  document.addEventListener('keydown', function(e){
+    if(modal.hidden) return;
+    if(e.key === 'Escape' || e.key === 'Esc'){ e.preventDefault(); close(); return; }
+    if(e.key === 'Tab'){
+      var f = dialog.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+      if(!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+      else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+    }
   });
 })();
 </script>
