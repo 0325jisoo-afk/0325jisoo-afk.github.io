@@ -679,6 +679,9 @@ section{position:relative}
 .f-info a{color:var(--char);border-bottom:1px solid var(--line-2);padding-bottom:.1rem;transition:border-color .25s,color .25s}
 .f-info a:hover{border-color:var(--char);color:var(--sage)}
 .f-tel{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .55rem}
+.f-fax{white-space:nowrap}
+.f-sep{margin-right:.45rem}
+@media(max-width:680px){.f-sep{display:none}}
 .f-copy-num{
   appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;justify-content:center;
   font-family:inherit;font-size:.68rem;letter-spacing:.04em;line-height:1.4;
@@ -829,6 +832,7 @@ body.cert-open{overflow:hidden}
   "image": "https://whirim.com/img/hero-nature.jpg",
   "logo": "https://whirim.com/img/logo.jpg",
   "telephone": "+82-62-412-8268",
+  "faxNumber": "+82-504-220-8268",
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "학동",
@@ -1442,7 +1446,7 @@ body.cert-open{overflow:hidden}
       <div class="f-info">
         <p><b>휘림(暉林)</b> · 사업자등록번호 <b>837-08-03050</b> · 대표 <b>송지수</b></p>
         <p class="f-addr">전남광주통합특별시 동구 의재로109번길 50, 레브리티 타운하우스<br>무등산 자락 · 1:1 예약제 방문</p>
-        <p class="f-tel"><a href="tel:+82624128268">전화 상담: 062-412-8268</a><button class="f-copy-num" type="button" data-copy="062-412-8268" data-done="복사됨" aria-live="polite">번호 복사</button></p>
+        <p class="f-tel"><a href="tel:+82624128268">전화 상담: 062-412-8268</a><button class="f-copy-num" type="button" data-copy="062-412-8268" data-done="복사됨" aria-live="polite">번호 복사</button><span class="f-fax"><span class="f-sep" aria-hidden="true">·</span>팩스 0504-220-8268</span></p>
       </div>
       <p class="f-wordmark">WHIRIM&nbsp;Dr.</p>
     </div>

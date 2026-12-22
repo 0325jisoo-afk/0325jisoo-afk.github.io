@@ -679,6 +679,9 @@ section{position:relative}
 .f-info a{color:var(--char);border-bottom:1px solid var(--line-2);padding-bottom:.1rem;transition:border-color .25s,color .25s}
 .f-info a:hover{border-color:var(--char);color:var(--sage)}
 .f-tel{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .55rem}
+.f-fax{white-space:nowrap}
+.f-sep{margin-right:.45rem}
+@media(max-width:680px){.f-sep{display:none}}
 .f-copy-num{
   appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;justify-content:center;
   font-family:inherit;font-size:.68rem;letter-spacing:.04em;line-height:1.4;
@@ -846,6 +849,7 @@ body.cert-open{overflow:hidden}
   "image": "https://whirim.com/img/hero-nature.jpg",
   "logo": "https://whirim.com/img/logo.jpg",
   "telephone": "+82-62-412-8268",
+  "faxNumber": "+82-504-220-8268",
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "학동",
@@ -1460,7 +1464,7 @@ body.cert-open{overflow:hidden}
       <div class="f-info">
         <p><b>暉林（whirim）</b> · 事業者登録番号 <b>837-08-03050</b> · 代表 <b>ソン・ジス</b></p>
         <p class="f-addr">全南光州統合特別市 東区 毅斎路109番キル 50 レブリティタウンハウス<br>無等山の麓 · 1:1 予約制訪問</p>
-        <p class="f-tel"><a href="tel:+82624128268">お電話でのご相談: +82-62-412-8268</a><button class="f-copy-num" type="button" data-copy="+82-62-412-8268" data-done="コピーしました" aria-live="polite">番号をコピー</button></p>
+        <p class="f-tel"><a href="tel:+82624128268">お電話でのご相談: +82-62-412-8268</a><button class="f-copy-num" type="button" data-copy="+82-62-412-8268" data-done="コピーしました" aria-live="polite">番号をコピー</button><span class="f-fax"><span class="f-sep" aria-hidden="true">·</span>FAX +82-504-220-8268</span></p>
       </div>
       <p class="f-wordmark">WHIRIM&nbsp;Dr.</p>
     </div>
