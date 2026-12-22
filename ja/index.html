@@ -7,6 +7,11 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="/img/favicon.png">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;600;700&family=Bodoni+Moda:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap">
 <meta name="naver-site-verification" content="4e2dfd1374019e59acb69b28451ccec22fac79d7" />
 <meta name="google-site-verification" content="olXA9OeB3ta16hYIxSSAveVXRagNbSgXqJxPoaYdtkU" />
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -68,7 +73,7 @@
   --sage-70:rgba(90,96,82,.78);
   --sage-30:rgba(90,96,82,.34);
   --serif:'Hahmlet',serif;
-  --sans:'Pretendard',system-ui,-apple-system,'Apple SD Gothic Neo',sans-serif;
+  --sans:'Pretendard Variable','Pretendard',system-ui,-apple-system,'Apple SD Gothic Neo',sans-serif;
   --latin:'Bodoni Moda',serif;
   --wrap:1160px;
 }
@@ -370,14 +375,16 @@ section{position:relative}
   display:grid;grid-template-columns:1.5rem 1fr;gap:.9rem;
   padding:1rem 0;border-bottom:1px solid var(--line);
   font-size:.9rem;min-width:0;
+  line-break:strict;overflow-wrap:break-word;
 }
+.credit-list li > div{min-width:0}
 .credit-list .k{
   font-family:var(--latin);font-size:.74rem;color:var(--sage);
   letter-spacing:.08em;line-height:2;
 }
-.credit-list b{font-weight:600;font-family:var(--serif);letter-spacing:-.01em;color:var(--char)}
-.credit-list em{font-style:normal;color:var(--char-70);font-size:.86rem;display:block;line-height:1.72;margin-top:.15rem}
-.pval{font-family:var(--latin);letter-spacing:.02em;color:var(--char)}
+.credit-list b{display:block;font-weight:600;font-family:var(--serif);letter-spacing:-.01em;color:var(--char);line-break:strict;overflow-wrap:break-word}
+.credit-list em{font-style:normal;color:var(--char-70);font-size:.86rem;display:block;line-height:1.72;margin-top:.15rem;line-break:strict;overflow-wrap:break-word}
+.pval{font-family:var(--sans);font-variant-numeric:tabular-nums;font-weight:500;letter-spacing:0;color:var(--char)}
 .credit-list a.ext{color:var(--char);border-bottom:1px solid var(--line-2);padding-bottom:.1rem;transition:border-color .25s,color .25s}
 .credit-list a.ext:hover,.credit-list a.ext:focus-visible{border-color:var(--char);color:var(--sage)}
 .credit-list a.ext .arw{display:inline-block;margin-left:.32em;font-family:var(--latin);font-size:.78em;line-height:1;color:var(--sage);transform:translateY(-.06em)}
@@ -719,8 +726,8 @@ section{position:relative}
 
 /* ── 日本語版タイポグラフィ調整 ─────────────────────── */
 html[lang="ja"]{
-  --serif:'Hahmlet','Hiragino Mincho ProN','Yu Mincho',serif;
-  --sans:'Pretendard',system-ui,-apple-system,'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;
+  --serif:'Shippori Mincho','Hahmlet','Hiragino Mincho ProN','Yu Mincho',serif;
+  --sans:'Pretendard Variable','Noto Sans JP',system-ui,-apple-system,'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;
 }
 html[lang="ja"] body{letter-spacing:0}
 html[lang="ja"] .sec-h2{letter-spacing:.01em}
