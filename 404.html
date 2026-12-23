@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F7F5F0">
+<meta name="robots" content="noindex, follow">
+<title>페이지를 찾을 수 없습니다 (404) | 휘림 Whirim</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="/img/favicon.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;600&family=Bodoni+Moda:ital,wght@0,400;0,500;1,400&display=swap">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --ivory:#F7F5F0;
+  --ivory-hi:#FCFBF8;
+  --ivory-lo:#EFEBE2;
+  --green:#1E2A22;
+  --green-soft:#414C43;
+  --sage:#5A6052;
+  --gold:#A8834A;
+  --gold-soft:rgba(168,131,74,.42);
+  --line:rgba(30,42,34,.14);
+  --serif:'Hahmlet',serif;
+  --sans:'Pretendard Variable','Pretendard',system-ui,-apple-system,'Apple SD Gothic Neo',sans-serif;
+  --latin:'Bodoni Moda',serif;
+}
+
+html{height:100%}
+body{
+  min-height:100%;
+  min-height:100svh;
+  display:grid;
+  place-items:center;
+  padding:clamp(2.4rem,8vw,4.5rem) 1.4rem calc(clamp(2.4rem,8vw,4.5rem) + env(safe-area-inset-bottom));
+  background:
+    radial-gradient(120% 85% at 50% 0%, var(--ivory-hi) 0%, rgba(252,251,248,0) 62%),
+    radial-gradient(95% 75% at 50% 100%, var(--ivory-lo) 0%, rgba(239,235,226,0) 72%),
+    var(--ivory);
+  color:var(--green);
+  font-family:var(--sans);
+  text-align:center;
+  -webkit-font-smoothing:antialiased;
+  -webkit-text-size-adjust:100%;
+}
+
+.page{
+  width:min(100%,34rem);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+.diamond{
+  width:7px;height:7px;
+  transform:rotate(45deg);
+  background:var(--gold);
+  opacity:.9;
+}
+
+.brand{
+  margin-top:1.05rem;
+  font-family:var(--latin);
+  font-weight:500;
+  font-size:1.06rem;
+  letter-spacing:.16em;
+  line-height:1;
+  color:var(--green);
+}
+
+.rule{
+  width:38px;height:1px;
+  margin:1.7rem 0 1.35rem;
+  background:var(--gold);
+  opacity:.75;
+}
+
+.code{
+  font-family:var(--latin);
+  font-weight:400;
+  font-size:.86rem;
+  letter-spacing:.34em;
+  text-indent:.34em;
+  line-height:1;
+  color:var(--gold);
+}
+
+h1{
+  margin-top:1.25rem;
+  font-family:var(--serif);
+  font-weight:500;
+  font-size:clamp(1.5rem,5.6vw,2.02rem);
+  line-height:1.52;
+  letter-spacing:-.01em;
+  word-break:keep-all;
+  color:var(--green);
+}
+
+.en{
+  margin-top:1.05rem;
+  font-family:var(--latin);
+  font-style:italic;
+  font-size:clamp(.9rem,2.8vw,1rem);
+  line-height:1.6;
+  letter-spacing:.01em;
+  color:var(--sage);
+}
+
+.desc{
+  margin-top:1.5rem;
+  max-width:26rem;
+  font-size:.94rem;
+  line-height:1.9;
+  letter-spacing:-.005em;
+  word-break:keep-all;
+  color:var(--green-soft);
+}
+
+.actions{
+  margin-top:2.2rem;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:1.05rem;
+}
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:.55rem;
+  min-height:48px;
+  padding:.85rem 1.7rem;
+  font-size:.9rem;
+  letter-spacing:.05em;
+  color:var(--ivory-hi);
+  background:var(--green);
+  border:1px solid var(--green);
+  text-decoration:none;
+  transition:background .25s,color .25s,border-color .25s;
+}
+.btn:hover{background:transparent;color:var(--green)}
+.btn .arw{font-family:var(--latin);font-size:1.02rem;line-height:1}
+
+.tel{
+  display:inline-flex;
+  align-items:baseline;
+  gap:.5rem;
+  min-height:44px;
+  padding:.3rem .1rem;
+  font-size:.98rem;
+  letter-spacing:.045em;
+  color:var(--green);
+  text-decoration:none;
+  border-bottom:1px solid var(--gold-soft);
+  transition:border-color .25s,color .25s;
+}
+.tel:hover{border-color:var(--gold)}
+.tel small{
+  font-size:.76rem;
+  letter-spacing:.04em;
+  color:var(--sage);
+}
+
+.foot{
+  margin-top:3.4rem;
+  padding-top:1.35rem;
+  width:100%;
+  border-top:1px solid var(--line);
+  font-size:.76rem;
+  line-height:1.8;
+  letter-spacing:.03em;
+  color:var(--sage);
+}
+
+a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+</style>
+</head>
+<body>
+<main class="page">
+  <span class="diamond" aria-hidden="true"></span>
+  <p class="brand">WHIRIM&nbsp;Dr.</p>
+  <span class="rule" aria-hidden="true"></span>
+  <p class="code">404</p>
+  <h1>페이지를 찾을 수 없습니다</h1>
+  <p class="en" lang="en">The page you are looking for could not be found.</p>
+  <p class="desc">
+    주소가 바뀌었거나 지워진 페이지입니다.<br>
+    홈에서 다시 찾아보시거나, 아래 번호로 편하게 문의해 주세요.
+  </p>
+  <div class="actions">
+    <a class="btn" href="https://whirim.com/">홈으로 돌아가기 <span class="arw" aria-hidden="true">→</span></a>
+    <a class="tel" href="tel:+82624128268">062-412-8268 <small>전화 상담</small></a>
+  </div>
+  <p class="foot">© 2026 휘림(暉林) · 송지수힐링하우스 · 황후편백</p>
+</main>
+</body>
+</html>
