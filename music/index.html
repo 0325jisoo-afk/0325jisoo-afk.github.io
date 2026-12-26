@@ -127,22 +127,22 @@ a:focus-visible,button:focus-visible,audio:focus-visible{outline:2px solid var(-
   position:absolute;top:-12%;left:var(--x);
   width:var(--w);height:calc(var(--w) * 3.4);
   border-radius:50% 50% 50% 50% / 62% 62% 38% 38%;
-  background:linear-gradient(to bottom,rgba(255,255,255,0) 0%,rgba(255,255,255,.78) 60%,rgba(255,255,255,.96) 100%);
-  box-shadow:0 0 6px rgba(255,255,255,.42);
-  opacity:0;filter:blur(.25px);
+  background:linear-gradient(to bottom,rgba(255,255,255,0) 0%,rgba(255,255,255,.85) 55%,rgba(255,255,255,1) 100%);
+  box-shadow:0 0 7px rgba(255,255,255,.6),0 0 2px rgba(255,255,255,.9);
+  opacity:0;filter:blur(.2px);
   animation:dew-fall var(--d) cubic-bezier(.45,0,.62,.92) infinite;
   animation-delay:var(--dl);
   will-change:top,opacity,transform;
 }
-.dew i:nth-child(1){--x:14%;--w:2px;--d:13s;--dl:-1s;--dx:6px}
-.dew i:nth-child(2){--x:27%;--w:1.5px;--d:17s;--dl:-8s;--dx:-5px}
-.dew i:nth-child(3){--x:41%;--w:2.5px;--d:15s;--dl:-4s;--dx:5px}
-.dew i:nth-child(4){--x:52%;--w:1.5px;--d:19s;--dl:-13s;--dx:-4px}
-.dew i:nth-child(5){--x:63%;--w:2px;--d:14s;--dl:-6s;--dx:7px}
-.dew i:nth-child(6){--x:74%;--w:1.5px;--d:18s;--dl:-11s;--dx:-6px}
-.dew i:nth-child(7){--x:84%;--w:2.5px;--d:16s;--dl:-3s;--dx:4px}
-.dew i:nth-child(8){--x:34%;--w:1.5px;--d:21s;--dl:-16s;--dx:-3px}
-.dew i:nth-child(9){--x:68%;--w:1.5px;--d:22s;--dl:-19s;--dx:3px}
+.dew i:nth-child(1){--x:14%;--w:2.5px;--d:13s;--dl:-1s;--dx:6px}
+.dew i:nth-child(2){--x:27%;--w:2px;--d:17s;--dl:-8s;--dx:-5px}
+.dew i:nth-child(3){--x:41%;--w:3px;--d:15s;--dl:-4s;--dx:5px}
+.dew i:nth-child(4){--x:52%;--w:2px;--d:19s;--dl:-13s;--dx:-4px}
+.dew i:nth-child(5){--x:63%;--w:2.5px;--d:14s;--dl:-6s;--dx:7px}
+.dew i:nth-child(6){--x:74%;--w:2px;--d:18s;--dl:-11s;--dx:-6px}
+.dew i:nth-child(7){--x:84%;--w:3px;--d:16s;--dl:-3s;--dx:4px}
+.dew i:nth-child(8){--x:34%;--w:2px;--d:21s;--dl:-16s;--dx:-3px}
+.dew i:nth-child(9){--x:68%;--w:2px;--d:22s;--dl:-19s;--dx:3px}
 .sheen{
   position:absolute;top:-10%;bottom:-10%;left:-95%;width:85%;pointer-events:none;
   background:linear-gradient(90deg,rgba(255,248,225,0) 0%,rgba(255,248,225,.30) 50%,rgba(255,248,225,0) 100%);
@@ -152,8 +152,8 @@ a:focus-visible,button:focus-visible,audio:focus-visible{outline:2px solid var(-
 @keyframes dew-fall{
   0%{top:-12%;opacity:0;transform:translateX(0) scaleY(1)}
   8%{opacity:0}
-  18%{opacity:.82}
-  72%{opacity:.55}
+  18%{opacity:.9}
+  72%{opacity:.62}
   100%{top:102%;opacity:0;transform:translateX(var(--dx,5px)) scaleY(.82)}
 }
 @keyframes sheen{
