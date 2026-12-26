@@ -142,8 +142,8 @@ button{font:inherit;color:inherit}
 .lang a[aria-current="page"]{color:var(--char);font-weight:600}
 .lang .sep{font-size:.66rem;color:var(--char);opacity:.25;transform:translateY(-.04em)}
 @media(max-width:760px){
-  html[lang="en"] .nav{gap:.9rem}
-  html[lang="en"] .nav a{font-size:.8rem}
+  html[lang="en"] .nav{gap:.6rem}
+  html[lang="en"] .nav a{font-size:.72rem;letter-spacing:.01em}
 }
 @media(max-width:660px){
   .topbar-in{
@@ -151,15 +151,19 @@ button{font:inherit;color:inherit}
     min-height:0;padding:.55rem 0 .25rem;
   }
   .brandmark{font-size:1.02rem;letter-spacing:.14em}
-  .nav{gap:1.15rem;max-width:100%;flex-wrap:wrap;justify-content:center;margin-left:0}
-  .nav a{font-size:.8rem;padding:.3rem .05rem}
+  .nav{gap:.82rem;max-width:100%;flex-wrap:wrap;justify-content:center;margin-left:0}
+  .nav a{font-size:.8rem;padding:.3rem .02rem}
   .nav a::after{bottom:.1rem}
   .lang{position:absolute;top:.62rem;right:0;font-size:.68rem}
+  html[lang="en"] .nav{gap:.58rem}
+  html[lang="en"] .nav a{font-size:.72rem}
 }
 @media(max-width:360px){
   .brandmark{font-size:.94rem}
-  .nav{gap:.85rem}
-  .nav a{font-size:.76rem}
+  .nav{gap:.62rem}
+  .nav a{font-size:.75rem;letter-spacing:0}
+  html[lang="en"] .nav{gap:.42rem}
+  html[lang="en"] .nav a{font-size:.65rem}
 }
 
 /* ── 히어로: 풀블리드 자연 화보 ────────────────────── */
@@ -652,6 +656,87 @@ section{position:relative}
 .sign-seal{display:flex;justify-content:center;margin:1.5rem 0 0}
 .sign-seal img{height:30px;width:auto;opacity:.9}
 
+/* ── 06 · 도서 · 치유 선율 (뮤지엄 쇼케이스) ───────────── */
+.showcase{
+  background:
+    radial-gradient(58% 46% at 50% 0%,rgba(183,154,99,.16),rgba(183,154,99,0) 72%),
+    linear-gradient(180deg,#FAF8F3 0%,#F5F1E8 100%);
+  border-top:1px solid rgba(183,154,99,.34);
+  color:#1E352A;
+  padding:clamp(4.4rem,8.5vw,7rem) 0 clamp(4.8rem,9vw,7.4rem);
+  overflow:hidden;
+}
+.showcase .kicker{color:#B79A63;justify-content:center}
+.showcase .kicker .k-ko{color:#1E352A}
+.showcase .kicker .k-en{color:rgba(30,53,42,.55)}
+.showcase .sec-h2{color:#1E352A}
+.showcase .sec-sub{color:rgba(30,53,42,.72);margin-inline:auto;text-align:center;word-break:keep-all}
+.showcase-rule{
+  display:block;width:64px;height:1px;margin:clamp(1.3rem,3vw,1.7rem) auto 0;
+  background:linear-gradient(90deg,rgba(183,154,99,0),rgba(183,154,99,.6),rgba(183,154,99,0));
+}
+.showcase-grid{
+  display:grid;grid-template-columns:1fr;gap:clamp(1.8rem,4vw,2.6rem);
+  max-width:920px;margin:clamp(2.4rem,5vw,3.4rem) auto 0;
+}
+@media(min-width:780px){.showcase-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(2rem,4vw,3rem)}}
+.showcase-card{
+  position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;
+  min-width:0;padding:clamp(1.15rem,2.5vw,1.7rem) clamp(1.05rem,2.6vw,1.8rem) clamp(1.6rem,3.2vw,2.1rem);
+  background:linear-gradient(180deg,rgba(255,255,255,.82),rgba(255,255,255,.46));
+  border:1px solid rgba(183,154,99,.42);
+  box-shadow:0 38px 60px -48px rgba(30,53,42,.5),inset 0 1px 0 rgba(255,255,255,.92);
+  transition:transform .6s cubic-bezier(.2,.7,.2,1),box-shadow .6s,border-color .4s;
+}
+.showcase-card::before{
+  content:"";position:absolute;inset:6px;pointer-events:none;
+  border:1px solid rgba(183,154,99,.22);
+}
+.showcase-card:focus-visible{outline:2px solid #B79A63;outline-offset:4px}
+@media(hover:hover){
+  .showcase-card:hover{transform:translateY(-4px);border-color:rgba(183,154,99,.72);box-shadow:0 48px 70px -46px rgba(30,53,42,.56),inset 0 1px 0 rgba(255,255,255,.92)}
+  .showcase-card:hover .showcase-frame img{transform:scale(1.025)}
+  .showcase-card:hover .showcase-go{background:#1E352A;border-color:#1E352A;color:#F7F2E8}
+  .showcase-card:hover .showcase-go .arw{transform:translateX(3px)}
+}
+.showcase-frame{
+  position:relative;z-index:1;display:block;width:min(74%,236px);margin:0;overflow:hidden;
+  padding:clamp(7px,1.5vw,10px);
+  background:linear-gradient(180deg,#FFFEFB,#F8F4EB);
+  border:1px solid rgba(183,154,99,.5);
+  box-shadow:0 30px 44px -34px rgba(30,53,42,.55),0 8px 16px -14px rgba(30,53,42,.22);
+}
+.showcase-frame img{width:100%;height:auto;aspect-ratio:7/10;object-fit:cover;object-position:50% 50%;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.showcase-kicker{
+  margin:clamp(1.25rem,2.6vw,1.6rem) 0 0;
+  font-family:var(--latin);font-size:.62rem;letter-spacing:.32em;padding-left:.32em;
+  color:#B79A63;
+}
+.showcase-title{
+  margin:.55rem 0 0;max-width:100%;
+  font-family:var(--serif);font-weight:500;
+  font-size:clamp(1.14rem,2.2vw,1.36rem);line-height:1.55;letter-spacing:.01em;
+  color:#1E352A;word-break:keep-all;
+}
+.showcase-sub{
+  margin:.6rem 0 0;max-width:21rem;
+  font-family:var(--serif);font-weight:400;
+  font-size:clamp(.82rem,1.5vw,.9rem);line-height:1.9;letter-spacing:.03em;
+  color:#B79A63;word-break:keep-all;
+}
+.showcase-meta{
+  margin:.7rem 0 0;padding:.7rem 0 clamp(.95rem,2vw,1.2rem);border-top:1px solid rgba(30,53,42,.11);width:min(100%,19rem);
+  font-size:.76rem;letter-spacing:.04em;line-height:1.8;color:rgba(30,53,42,.62);word-break:keep-all;
+}
+.showcase-go{
+  display:inline-flex;align-items:center;gap:.55rem;
+  margin-top:auto;padding:.55rem 1.15rem;
+  border:1px solid #1E352A;border-radius:999px;
+  font-size:.78rem;letter-spacing:.1em;color:#1E352A;
+  transition:background .3s,color .3s,border-color .3s;
+}
+.showcase-go .arw{font-family:var(--latin);font-size:.95rem;line-height:1;color:#B79A63;transition:transform .3s}
+
 /* ── 푸터 ─────────────────────────────────────────── */
 .footer{
   background:var(--footer);color:var(--char);
@@ -728,9 +813,9 @@ section{position:relative}
 }
 
 /* 앵커 오프셋 */
-#healing,#pyeonbaek,#whirim,#lab,#brands{scroll-margin-top:92px}
+#healing,#pyeonbaek,#whirim,#lab,#brands,#showcase{scroll-margin-top:92px}
 @media(min-width:661px){
-  #healing,#pyeonbaek,#whirim,#lab,#brands{scroll-margin-top:76px}
+  #healing,#pyeonbaek,#whirim,#lab,#brands,#showcase{scroll-margin-top:76px}
 }
 
 /* ── 3言語切替（KO | EN | JA）モバイル調整 ── */
@@ -867,6 +952,8 @@ body.cert-open{overflow:hidden}
       <a href="#pyeonbaek">황후편백</a>
       <a href="#whirim">휘림</a>
       <a href="#lab">연구실</a>
+      <a href="/book/">도서</a>
+      <a href="/music/">치유 선율</a>
     </nav>
     <div class="lang" role="group" aria-label="언어 선택 Language">
       <a href="/" hreflang="ko" lang="ko" aria-current="page">KO</a>
@@ -1412,6 +1499,45 @@ body.cert-open{overflow:hidden}
         ‘휘림(暉林)’은 송지수 박사의 아호로, 빛이 수풀에 내려앉는다는 뜻을 담고 있습니다.
       </p>
       <p class="sign-seal"><img src="img/seal.png" alt="휘림 낙관" width="193" height="180"></p>
+    </div>
+  </section>
+
+  <!-- ══════ 06 · 도서 · 치유 선율 ══════ -->
+  <section class="showcase" id="showcase" aria-labelledby="showcase-title">
+    <div class="wrap">
+      <header class="story-quiet rv">
+        <p class="kicker"><span class="k-no">06</span><span class="k-dot">·</span><span class="k-ko">도서 · 치유 선율</span><span class="k-en">Book &amp; Healing Melody</span></p>
+        <h2 class="sec-h2" id="showcase-title">한 권의 책, 세 곡의 선율</h2>
+        <p class="sec-sub">
+          빛이 수풀에 내려앉은 자리에서 태어난 《暉林, 빛이 수풀에 내려앉다》와,
+          책과 함께 듣는 빛 · 바람 · 물 세 곡의 치유 선율입니다.
+        </p>
+        <span class="showcase-rule" aria-hidden="true"></span>
+      </header>
+
+      <div class="showcase-grid">
+        <a class="showcase-card rv" href="/book/" aria-label="《暉林, 빛이 수풀에 내려앉다》 도서 전시관 보기">
+          <figure class="showcase-frame">
+            <img src="book/cover-A.jpg" alt="《暉林, 빛이 수풀에 내려앉다》 표지 — 왕관을 쓴 금빛 나무와 제목이 놓인 아이보리색 표지" width="1000" height="1419" loading="lazy" decoding="async">
+          </figure>
+          <p class="showcase-kicker">THE BOOK</p>
+          <h3 class="showcase-title">《暉林, 빛이 수풀에 내려앉다》</h3>
+          <p class="showcase-sub">꽃에서 나무로, 오직 대체의학 한 길</p>
+          <p class="showcase-meta">사계 도판 4점 · 정식 ISBN 출간 준비 중</p>
+          <span class="showcase-go">도서 전시관 보기 <span class="arw" aria-hidden="true">→</span></span>
+        </a>
+
+        <a class="showcase-card rv" href="/music/" aria-label="빛 · 바람 · 물 세 곡의 치유 선율 감상실로 이동">
+          <figure class="showcase-frame">
+            <img src="music/hinoki-forest.jpg" alt="아침 햇살이 편백 숲과 맑은 옹달샘에 내려앉는 모습을 그린 그림" width="832" height="1248" loading="lazy" decoding="async">
+          </figure>
+          <p class="showcase-kicker">HEALING MELODY</p>
+          <h3 class="showcase-title">빛 · 바람 · 물 — 세 곡의 치유 선율</h3>
+          <p class="showcase-sub">빛이 수풀에 내려앉는 소리 · 바람이 머무는 줄(해금) · 마음이 물과 같이</p>
+          <p class="showcase-meta">순수 창작 치유 연주곡 3곡 · 총 8분 55초</p>
+          <span class="showcase-go">감상실로 <span class="arw" aria-hidden="true">→</span></span>
+        </a>
+      </div>
     </div>
   </section>
 
