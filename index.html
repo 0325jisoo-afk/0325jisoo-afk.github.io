@@ -271,10 +271,10 @@ section{position:relative}
 .sq p{
   font-family:var(--serif);font-weight:400;
   font-size:clamp(.96rem,1.95vw,1.08rem);line-height:2.2;letter-spacing:.005em;
-  color:var(--char-70);max-width:38rem;
+  color:var(--char-70);max-width:38rem;word-break:keep-all;overflow-wrap:break-word;
 }
 .sq p strong{font-weight:600;color:var(--char)}
-.sq .ln{display:block}
+.sq .ln{display:block;text-wrap:balance}
 .sq .em{
   display:inline-block;margin-top:.5rem;font-family:var(--latin);font-style:italic;
   font-size:.9em;letter-spacing:.06em;color:var(--sage);
@@ -979,7 +979,6 @@ body.cert-open{overflow:hidden}
         <span>휘림닥터</span>
       </p>
       <p class="hero-poem">
-        <span class="hl">학부·석사·박사, 대체의학 한 길 —</span>
         <span class="hl">자연치유센터를 운영하며</span>
         <span class="hl">사람의 몸을 회복시키는 원리를 근본으로,</span>
         <span class="hl">스스로 치유되는 힘을 믿는 마음에서</span>
