@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FAF8F3">
-<title>빛이 수풀에 내려앉는 소리 — 暉林 치유 선율 | 휘림</title>
-<meta name="description" content="《暉林, 빛이 수풀에 내려앉다》 독자를 위한 쉼의 음악. 맑은 옹달샘과 숲의 바람, 돌고래의 잔잔한 울림을 담은 휘림의 순수 창작 치유 연주곡입니다.">
+<title>빛이 수풀에 내려앉는 소리 · 바람이 머무는 줄 · 마음이 물과 같이 — 暉林 치유 선율 | 휘림</title>
+<meta name="description" content="《暉林, 빛이 수풀에 내려앉다》 독자를 위한 쉼의 음악. 편백 숲과 옹달샘의 소리 〈빛이 수풀에 내려앉는 소리〉, 해금·가야금의 선율 〈바람이 머무는 줄〉, 잔잔한 물결과 피아노·첼로의 위로 〈마음이 물과 같이〉 — 빛·바람·물 세 곡의 순수 창작 치유 연주곡입니다.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://whirim.com/music/">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -16,18 +16,23 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@300;400;500&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&display=swap">
 
-<meta property="og:type" content="music.song">
+<meta property="og:type" content="music.album">
 <meta property="og:site_name" content="휘림 Whirim">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://whirim.com/music/">
-<meta property="og:title" content="빛이 수풀에 내려앉는 소리 — 暉林 치유 선율">
-<meta property="og:description" content="《暉林, 빛이 수풀에 내려앉다》 독자를 위한 쉼의 음악. 책장을 넘기며 천천히 숨을 고르는 시간.">
+<meta property="og:title" content="暉林 치유 선율 감상실 — 빛 · 바람 · 물, 세 곡의 치유 연주곡">
+<meta property="og:description" content="《暉林, 빛이 수풀에 내려앉다》 독자를 위한 쉼의 음악. 편백 숲의 자연 명화, 해금의 예술, 새벽 호수의 물결 — 빛·바람·물 세 곡의 순수 창작 치유 연주곡.">
 <meta property="og:image" content="https://whirim.com/music/hinoki-forest.jpg">
 <meta property="og:image:alt" content="아침 햇살이 편백 숲과 맑은 옹달샘에 내려앉는 모습을 그린 그림">
-<meta property="music:duration" content="177">
+<meta property="music:song" content="https://whirim.com/music/whirim-healing-melody.mp3">
+<meta property="music:song:track" content="1">
+<meta property="music:song" content="https://whirim.com/music/whirim-haegeum-melody.mp3">
+<meta property="music:song:track" content="2">
+<meta property="music:song" content="https://whirim.com/music/whirim-like-water.mp3">
+<meta property="music:song:track" content="3">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="빛이 수풀에 내려앉는 소리 — 暉林 치유 선율">
-<meta name="twitter:description" content="《暉林, 빛이 수풀에 내려앉다》 독자를 위한 쉼의 음악. 순수 창작 치유 연주곡.">
+<meta name="twitter:title" content="暉林 치유 선율 감상실 — 빛 · 바람 · 물, 세 곡의 치유 연주곡">
+<meta name="twitter:description" content="《暉林, 빛이 수풀에 내려앉다》 독자를 위한 쉼의 음악. 빛·바람·물 세 곡의 순수 창작 치유 연주곡.">
 <meta name="twitter:image" content="https://whirim.com/music/hinoki-forest.jpg">
 
 <style>
@@ -75,7 +80,11 @@ a:focus-visible,button:focus-visible,audio:focus-visible{outline:2px solid var(-
 }
 
 .wrap{width:min(100% - 2.6rem,690px);max-width:100%;margin-inline:auto}
-@media(max-width:520px){.wrap{width:min(100% - 2.1rem,690px)}}
+.wrap-wide{width:min(100% - 2.6rem,920px);max-width:100%;margin-inline:auto}
+@media(max-width:520px){
+  .wrap{width:min(100% - 2.1rem,690px)}
+  .wrap-wide{width:min(100% - 2.1rem,920px)}
+}
 
 /* ---------- top ---------- */
 .top{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-top:clamp(1.15rem,3.4vw,1.7rem)}
@@ -87,9 +96,97 @@ a:focus-visible,button:focus-visible,audio:focus-visible{outline:2px solid var(-
 .top-nav a:hover{color:var(--forest);border-color:var(--gold-line)}
 
 /* ---------- hero ---------- */
-.hero{text-align:center;padding-top:clamp(1.4rem,5vw,2.4rem)}
+.hero{text-align:center;padding-top:clamp(1.7rem,6vw,3rem)}
 
-.arch-wrap{position:relative;display:inline-block;isolation:isolate;margin-bottom:clamp(1.5rem,4.6vw,2.1rem)}
+.title{
+  margin:0;
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:clamp(1.52rem,5.5vw,2.42rem);
+  line-height:1.42;
+  letter-spacing:.005em;
+  color:var(--forest);
+  word-break:keep-all;
+}
+.title span{
+  display:block;
+  margin-top:.7rem;
+  font-size:clamp(.9rem,2.6vw,1.06rem);
+  font-weight:400;
+  letter-spacing:.3em;
+  padding-left:.3em;
+  color:var(--gold);
+}
+.title span.long{
+  margin-top:.85rem;
+  font-size:clamp(.78rem,2.5vw,.95rem);
+  letter-spacing:.14em;
+  padding-left:.14em;
+  line-height:1.75;
+  word-break:keep-all;
+  text-wrap:balance;
+}
+.subtitle{
+  margin:clamp(.7rem,2.4vw,1rem) 0 0;
+  font-family:var(--serif);
+  font-weight:300;
+  font-size:clamp(.8rem,2.4vw,.92rem);
+  letter-spacing:.03em;
+  color:var(--forest-70);
+  word-break:keep-all;
+}
+
+.orn{display:block;width:128px;margin:clamp(1.1rem,3.6vw,1.5rem) auto clamp(1rem,3.2vw,1.35rem);color:var(--gold)}
+
+.poem{
+  margin:0 auto;
+  max-width:34rem;
+  font-family:var(--serif);
+  font-weight:300;
+  font-size:clamp(.93rem,2.7vw,1.06rem);
+  line-height:2.12;
+  letter-spacing:.01em;
+  color:var(--forest-80);
+  word-break:keep-all;
+}
+
+/* ---------- gallery: two plates ---------- */
+.gallery{width:min(100% - 2.6rem,920px);max-width:100%;margin:clamp(1.9rem,5.2vw,2.8rem) auto 0}
+@media(max-width:520px){.gallery{width:min(100% - 2.1rem,920px)}}
+
+.plate{
+  display:grid;
+  grid-template-columns:minmax(0,282px) minmax(0,1fr);
+  align-items:center;
+  gap:clamp(1.2rem,3.6vw,2.5rem);
+  padding:clamp(1.15rem,3.4vw,2rem);
+  background:linear-gradient(180deg,rgba(255,254,250,.82),rgba(247,242,232,.56));
+  border:1px solid var(--gold-line);
+  border-radius:30px;
+  box-shadow:0 34px 60px -44px rgba(30,53,42,.5),inset 0 1px 0 rgba(255,255,255,.85);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  transition:border-color .5s ease,box-shadow .5s ease;
+}
+.plate + .plate{margin-top:clamp(1.3rem,4vw,2rem)}
+.plate-2{grid-template-columns:minmax(0,1fr) minmax(0,430px)}
+.plate-2 .plate-art{grid-column:2;grid-row:1}
+.plate-2 .plate-body{grid-column:1;grid-row:1}
+.plate.is-playing{
+  border-color:rgba(183,154,99,.82);
+  box-shadow:0 36px 64px -40px rgba(30,53,42,.55),0 0 0 1px rgba(183,154,99,.22),inset 0 1px 0 rgba(255,255,255,.85);
+}
+
+.plate-art{min-width:0}
+.art-cap{
+  margin:.95rem 0 0;
+  text-align:center;
+  font-family:var(--serif);font-weight:300;font-size:.72rem;letter-spacing:.2em;line-height:1.6;
+  color:var(--forest-50);
+  word-break:keep-all;
+}
+
+/* plate 1 — arch painting with dew & sheen */
+.arch-wrap{position:relative;display:block;isolation:isolate;width:min(100%,272px);margin:0 auto}
 .halo{
   position:absolute;left:50%;top:50%;width:168%;aspect-ratio:1;z-index:-2;pointer-events:none;
   transform:translate(-50%,-50%) scale(.9);
@@ -111,7 +208,7 @@ a:focus-visible,button:focus-visible,audio:focus-visible{outline:2px solid var(-
 }
 .arch{
   position:relative;margin:0;overflow:hidden;
-  width:clamp(158px,38vw,214px);aspect-ratio:.76;
+  width:100%;aspect-ratio:.76;
   border-radius:999px 999px 12px 12px;
   background:var(--ivory);
   box-shadow:0 30px 55px -34px rgba(30,53,42,.5);
@@ -163,64 +260,59 @@ a:focus-visible,button:focus-visible,audio:focus-visible{outline:2px solid var(-
   100%{left:115%;opacity:0}
 }
 
-.title{
+/* plate 2 — haegeum portrait in a double champagne-gold hairline frame */
+.portrait{
+  position:relative;
   margin:0;
-  font-family:var(--serif);
-  font-weight:400;
-  font-size:clamp(1.52rem,5.5vw,2.42rem);
-  line-height:1.42;
-  letter-spacing:.005em;
-  color:var(--forest);
-  word-break:keep-all;
+  padding:clamp(7px,1.4vw,10px);
+  background:linear-gradient(180deg,#FEFCF8,#F8F3E9);
+  border:1px solid var(--gold);
+  border-radius:4px;
+  box-shadow:0 36px 56px -38px rgba(30,53,42,.52),0 14px 26px -22px rgba(183,154,99,.4);
 }
-.title span{
-  display:block;
-  margin-top:.7rem;
-  font-size:clamp(.9rem,2.6vw,1.06rem);
-  font-weight:400;
-  letter-spacing:.3em;
-  padding-left:.3em;
+.portrait-mat{
+  padding:clamp(10px,2.2vw,16px);
+  border:1px solid rgba(183,154,99,.8);
+  border-radius:2px;
+  background:linear-gradient(180deg,#FCFAF5,#F6F1E6);
+}
+.portrait img{
+  width:100%;height:auto;
+  border-radius:1px;
+  box-shadow:0 1px 3px rgba(30,53,42,.16);
+}
+
+/* ---------- track text & player ---------- */
+.plate-body{min-width:0}
+.p-head{display:flex;align-items:center;justify-content:space-between;gap:.8rem;margin-bottom:.55rem}
+.p-num{
+  margin:0;
+  display:inline-flex;align-items:center;gap:.55rem;
+  font-family:var(--serif);font-weight:500;font-size:.74rem;letter-spacing:.26em;line-height:1;
   color:var(--gold);
 }
-.subtitle{
-  margin:clamp(.7rem,2.4vw,1rem) 0 0;
-  font-family:var(--serif);
-  font-weight:300;
-  font-size:clamp(.8rem,2.4vw,.92rem);
-  letter-spacing:.03em;
-  color:var(--forest-70);
-  word-break:keep-all;
+.p-num::before{
+  content:"";display:none;width:6px;height:6px;border-radius:50%;background:var(--gold);
+  flex:0 0 auto;
 }
+.plate.is-playing .p-num::before{display:inline-block;animation:glow 5s ease-in-out infinite}
 
-.orn{display:block;width:128px;margin:clamp(1.25rem,4vw,1.7rem) auto clamp(1.1rem,3.6vw,1.5rem);color:var(--gold)}
-
-.poem{
-  margin:0 auto;
-  max-width:34rem;
-  font-family:var(--serif);
-  font-weight:300;
-  font-size:clamp(.93rem,2.7vw,1.06rem);
-  line-height:2.12;
-  letter-spacing:.01em;
-  color:var(--forest-80);
-  word-break:keep-all;
+.p-name{
+  margin:0;
+  font-family:var(--serif);font-weight:400;font-size:clamp(1.22rem,3.4vw,1.6rem);
+  line-height:1.45;letter-spacing:.02em;color:var(--forest);word-break:keep-all;
 }
-
-/* ---------- player ---------- */
-.player{
-  margin:clamp(1.7rem,5.4vw,2.4rem) auto 0;
-  max-width:522px;
-  text-align:left;
-  padding:clamp(1.05rem,3.8vw,1.45rem) clamp(1rem,4vw,1.55rem) clamp(1rem,3.4vw,1.25rem);
-  background:rgba(255,255,255,.58);
-  border:1px solid var(--gold-line);
-  border-radius:26px;
-  box-shadow:0 34px 60px -44px rgba(30,53,42,.5),inset 0 1px 0 rgba(255,255,255,.75);
-  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+.p-sub{
+  margin:.5rem 0 0;
+  font-family:var(--serif);font-weight:300;font-size:clamp(.84rem,2.4vw,.96rem);
+  line-height:1.7;letter-spacing:.05em;color:var(--forest-80);word-break:keep-all;
 }
-.p-head{display:flex;align-items:center;justify-content:space-between;gap:.9rem;margin-bottom:.85rem}
-.p-name{margin:0;font-family:var(--serif);font-weight:500;font-size:.97rem;letter-spacing:.02em;color:var(--forest);line-height:1.5}
-.p-meta{margin:.2rem 0 0;font-size:.72rem;letter-spacing:.09em;color:var(--forest-50);line-height:1.5}
+.p-meta{margin:.3rem 0 0;font-size:.72rem;letter-spacing:.09em;line-height:1.6;color:var(--forest-50)}
+.p-desc{
+  margin:.7rem 0 0;
+  font-family:var(--serif);font-weight:300;font-size:clamp(.85rem,2.4vw,.95rem);
+  line-height:1.85;letter-spacing:.03em;color:var(--forest-70);word-break:keep-all;
+}
 
 .loop{
   display:inline-flex;align-items:center;gap:.42rem;flex:0 0 auto;
@@ -240,6 +332,7 @@ a:focus-visible,button:focus-visible,audio:focus-visible{outline:2px solid var(-
 .loop[aria-pressed="true"] svg{color:var(--gold)}
 
 .audio-slot{
+  margin-top:clamp(.85rem,2.6vw,1.1rem);
   border-radius:999px;
   padding:3px;
   background:linear-gradient(180deg,rgba(30,53,42,.055),rgba(30,53,42,.015));
@@ -256,7 +349,7 @@ audio{
 
 .breath{
   display:flex;align-items:center;justify-content:center;gap:.55rem;
-  margin:.85rem 0 0;
+  margin:1.15rem 0 0;
   font-size:.71rem;letter-spacing:.08em;color:var(--forest-50);line-height:1.6;text-align:center;
 }
 .breath .dot{
@@ -267,11 +360,16 @@ audio{
 
 /* ---------- notes ---------- */
 .notes{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(.8rem,3vw,1.6rem);
+  display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.2rem,3.6vw,1.9rem) clamp(.8rem,3vw,1.6rem);
   margin-top:clamp(2.5rem,7vw,3.5rem);
   padding-top:clamp(1.4rem,4vw,1.9rem);
   border-top:1px solid var(--hair);
   text-align:center;
+}
+.notes-title{
+  grid-column:1/-1;margin:0 0 clamp(.2rem,1vw,.45rem);
+  font-family:var(--serif);font-weight:400;font-size:.78rem;letter-spacing:.26em;line-height:1.5;
+  color:var(--gold);
 }
 .note{position:relative;padding:0 .3rem}
 .note .num{display:block;font-family:var(--latin);font-size:.68rem;letter-spacing:.28em;color:var(--gold);line-height:1}
@@ -280,7 +378,8 @@ audio{
 @media(max-width:560px){
   .notes{grid-template-columns:1fr;gap:1.15rem}
   .note{padding:1.15rem 0 0;border-top:1px solid rgba(30,53,42,.06)}
-  .note:first-child{padding-top:0;border-top:0}
+  .note:first-of-type{padding-top:1.15rem}
+  .notes-title + .note{padding-top:0;border-top:0}
 }
 
 .sign{
@@ -325,42 +424,43 @@ audio{
   40%{transform:translate(-50%,-50%) scale(1.11);opacity:.98}
   100%{transform:translate(-50%,-50%) scale(.92);opacity:.62}
 }
-.is-playing .halo{animation-name:breathe-on}
+.plate.is-playing .halo{animation-name:breathe-on}
 @keyframes drift{
   from{transform:scale(1.03) translate3d(0,0,0)}
   to{transform:scale(1.13) translate3d(0,-1.5%,0)}
 }
 @media(prefers-reduced-motion:reduce){
-  .halo,.is-playing .halo,.arch img,.dew i,.sheen,.is-playing .breath .dot{animation:none}
+  .halo,.plate.is-playing .halo,.arch img,.dew i,.sheen,.is-playing .breath .dot,.plate.is-playing .p-num::before{animation:none}
   .sheen{opacity:0}
   *{transition-duration:.01ms !important}
+}
+
+/* ---------- responsive plates ---------- */
+@media(max-width:760px){
+  .plate,.plate-2{grid-template-columns:1fr;gap:1.15rem;padding:1.05rem 1.05rem 1.25rem;border-radius:24px}
+  .plate-2 .plate-art,.plate-2 .plate-body{grid-column:auto;grid-row:auto}
+  .plate-1 .arch-wrap{width:min(100%,214px)}
+  .plate-2 .portrait{max-width:440px;margin:0 auto}
+  .plate-2 .art-cap{text-align:center}
+  .p-head{margin-bottom:.5rem}
+  .p-name{text-align:left}
 }
 </style>
 </head>
 <body>
 <div class="aura" aria-hidden="true"></div>
 
-<header class="top wrap">
+<header class="top wrap-wide">
   <a class="brand" href="https://whirim.com/" aria-label="휘림 홈페이지">
     <span class="cn">暉林</span><span class="en">WHIRIM</span>
   </a>
   <nav class="top-nav" aria-label="상위 페이지"><a href="https://whirim.com/book/">도서 전시관</a><a href="https://whirim.com/">홈페이지</a></nav>
 </header>
 
-<main class="wrap">
-  <section class="hero" aria-labelledby="page-title">
-    <div class="arch-wrap">
-      <span class="halo" aria-hidden="true"></span>
-      <span class="ring" aria-hidden="true"></span>
-      <figure class="arch">
-        <img src="hinoki-forest.jpg" alt="아침 햇살이 편백 숲과 맑은 옹달샘에 내려앉는 모습을 그린 그림" width="832" height="1248" fetchpriority="high">
-        <span class="dew" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-        <span class="sheen" aria-hidden="true"></span>
-      </figure>
-    </div>
-
-    <h1 class="title" id="page-title">빛이 수풀에 내려앉는 소리<span>— 暉林 치유 선율</span></h1>
-    <p class="subtitle">《暉林, 빛이 수풀에 내려앉다》 · 독자를 위한 쉼의 음악</p>
+<main>
+  <section class="hero wrap" aria-labelledby="page-title">
+    <h1 class="title" id="page-title">暉林 치유 선율 감상실<span class="long">빛이 수풀에 내려앉는 소리 · 바람이 머무는 줄 · 마음이 물과 같이</span></h1>
+    <p class="subtitle">《暉林, 빛이 수풀에 내려앉다》 독자를 위한 쉼의 음악 — 빛 · 바람 · 물, 세 곡의 치유 선율</p>
 
     <svg class="orn" viewBox="0 0 140 12" fill="none" aria-hidden="true">
       <path d="M0 6h52" stroke="currentColor" stroke-width="1" opacity=".55"/>
@@ -370,36 +470,130 @@ audio{
       <circle cx="82" cy="6" r="1.5" fill="currentColor" opacity=".75"/>
     </svg>
 
-    <p class="poem">책장을 넘기며 천천히 숨을 고르는 시간.<br>맑은 옹달샘과 숲의 바람,<br>돌고래의 잔잔한 울림을 담은 순수 창작 치유 연주곡입니다.</p>
-
-    <section class="player" aria-label="치유 선율 감상">
-      <div class="p-head">
-        <div class="p-info">
-          <p class="p-name">빛이 수풀에 내려앉는 소리</p>
-          <p class="p-meta">순수 창작 치유 연주곡 <span aria-hidden="true">·</span> 2분 57초</p>
-        </div>
-        <button class="loop" id="loop" type="button" aria-pressed="false" title="한 곡을 이어서 반복 재생합니다">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M17 2.5 20.5 6 17 9.5"/>
-            <path d="M3.5 11.5V10a4 4 0 0 1 4-4h13"/>
-            <path d="M7 21.5 3.5 18 7 14.5"/>
-            <path d="M20.5 12.5V14a4 4 0 0 1-4 4h-13"/>
-          </svg>
-          <span>반복</span>
-        </button>
-      </div>
-
-      <div class="audio-slot">
-        <audio id="audio" controls preload="metadata" src="whirim-healing-melody.mp3">
-          이 브라우저는 오디오 재생을 지원하지 않습니다. <a href="whirim-healing-melody.mp3">음원 파일 열기</a>
-        </audio>
-      </div>
-
-      <p class="breath"><span class="dot" aria-hidden="true"></span>들숨 넷 · 날숨 여섯 — 호흡을 함께 고르셔도 좋습니다</p>
-    </section>
+    <p class="poem">책장을 넘기며 천천히 숨을 고르는 시간.<br>숲의 빛과 해금의 바람, 잔잔한 물결 위에 마음을 내려놓는<br>세 곡의 순수 창작 치유 연주곡입니다.</p>
   </section>
 
-  <section class="notes" aria-label="음악에 담은 세 가지 소리">
+  <section class="gallery" aria-label="치유 선율 세 곡 감상">
+
+    <article class="plate plate-1" id="track-1" aria-labelledby="t1-name">
+      <div class="plate-art">
+        <div class="arch-wrap">
+          <span class="halo" aria-hidden="true"></span>
+          <span class="ring" aria-hidden="true"></span>
+          <figure class="arch">
+            <img src="hinoki-forest.jpg" alt="아침 햇살이 편백 숲과 맑은 옹달샘에 내려앉는 모습을 그린 그림" width="832" height="1248" fetchpriority="high">
+            <span class="dew" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="sheen" aria-hidden="true"></span>
+          </figure>
+        </div>
+        <p class="art-cap">자연 명화 — 편백 숲과 옹달샘</p>
+      </div>
+
+      <div class="plate-body">
+        <div class="p-head">
+          <p class="p-num">제1곡 <span aria-hidden="true">·</span> 빛</p>
+          <button class="loop" type="button" data-loop-for="audio-1" aria-pressed="false" title="이 곡을 이어서 반복 재생합니다">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M17 2.5 20.5 6 17 9.5"/>
+              <path d="M3.5 11.5V10a4 4 0 0 1 4-4h13"/>
+              <path d="M7 21.5 3.5 18 7 14.5"/>
+              <path d="M20.5 12.5V14a4 4 0 0 1-4 4h-13"/>
+            </svg>
+            <span>반복</span>
+          </button>
+        </div>
+        <h2 class="p-name" id="t1-name">빛이 수풀에 내려앉는 소리</h2>
+        <p class="p-sub">돌고래 · 옹달샘 · 편백 숲</p>
+        <p class="p-meta">순수 창작 치유 연주곡 <span aria-hidden="true">·</span> 2분 57초</p>
+
+        <div class="audio-slot">
+          <audio id="audio-1" controls preload="metadata" src="whirim-healing-melody.mp3">
+            이 브라우저는 오디오 재생을 지원하지 않습니다. <a href="whirim-healing-melody.mp3">음원 파일 열기</a>
+          </audio>
+        </div>
+      </div>
+    </article>
+
+    <article class="plate plate-2" id="track-2" aria-labelledby="t2-name">
+      <div class="plate-art">
+        <figure class="portrait">
+          <div class="portrait-mat">
+            <img src="haegeum-portrait.jpg" alt="해금을 들고 고요히 활을 올린 모습 — 제2곡 《바람이 머무는 줄》" width="1280" height="960" loading="lazy" decoding="async">
+          </div>
+        </figure>
+        <p class="art-cap">해금 예술 — 바람이 머무는 줄</p>
+      </div>
+
+      <div class="plate-body">
+        <div class="p-head">
+          <p class="p-num">제2곡 <span aria-hidden="true">·</span> 바람</p>
+          <button class="loop" type="button" data-loop-for="audio-2" aria-pressed="false" title="이 곡을 이어서 반복 재생합니다">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M17 2.5 20.5 6 17 9.5"/>
+              <path d="M3.5 11.5V10a4 4 0 0 1 4-4h13"/>
+              <path d="M7 21.5 3.5 18 7 14.5"/>
+              <path d="M20.5 12.5V14a4 4 0 0 1-4 4h-13"/>
+            </svg>
+            <span>반복</span>
+          </button>
+        </div>
+        <h2 class="p-name" id="t2-name">바람이 머무는 줄</h2>
+        <p class="p-sub">暉林 해금 치유곡 · 해금 · 가야금 · 새벽 바람</p>
+        <p class="p-meta">순수 창작 치유 연주곡 <span aria-hidden="true">·</span> 3분 00초</p>
+
+        <div class="audio-slot">
+          <audio id="audio-2" controls preload="metadata" src="whirim-haegeum-melody.mp3">
+            이 브라우저는 오디오 재생을 지원하지 않습니다. <a href="whirim-haegeum-melody.mp3">음원 파일 열기</a>
+          </audio>
+        </div>
+      </div>
+    </article>
+
+    <article class="plate plate-1 plate-3" id="track-3" aria-labelledby="t3-name">
+      <div class="plate-art">
+        <div class="arch-wrap">
+          <span class="halo" aria-hidden="true"></span>
+          <span class="ring" aria-hidden="true"></span>
+          <figure class="arch">
+            <img src="dawn-lake.jpg" alt="새벽 빛이 내려앉은 잔잔한 호수에 동그란 물결이 번지고, 먼 산등성이와 편백 숲이 안개에 어린 그림" width="864" height="1152" loading="lazy" decoding="async">
+            <span class="dew" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="sheen" aria-hidden="true"></span>
+          </figure>
+        </div>
+        <p class="art-cap">자연 명화 — 새벽 호수와 물결</p>
+      </div>
+
+      <div class="plate-body">
+        <div class="p-head">
+          <p class="p-num">제3곡 <span aria-hidden="true">·</span> 물</p>
+          <button class="loop" type="button" data-loop-for="audio-3" aria-pressed="false" title="이 곡을 이어서 반복 재생합니다">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M17 2.5 20.5 6 17 9.5"/>
+              <path d="M3.5 11.5V10a4 4 0 0 1 4-4h13"/>
+              <path d="M7 21.5 3.5 18 7 14.5"/>
+              <path d="M20.5 12.5V14a4 4 0 0 1-4 4h-13"/>
+            </svg>
+            <span>반복</span>
+          </button>
+        </div>
+        <h2 class="p-name" id="t3-name">마음이 물과 같이</h2>
+        <p class="p-sub">물결 · 따뜻한 피아노 · 첼로</p>
+        <p class="p-desc">마음이 힘들 때, 외로울 때, 허전할 때, 슬플 때 —<br>고요히 곁을 지켜 주는 위로의 곡</p>
+        <p class="p-meta">순수 창작 치유 연주곡 <span aria-hidden="true">·</span> 2분 58초</p>
+
+        <div class="audio-slot">
+          <audio id="audio-3" controls preload="metadata" src="whirim-like-water.mp3">
+            이 브라우저는 오디오 재생을 지원하지 않습니다. <a href="whirim-like-water.mp3">음원 파일 열기</a>
+          </audio>
+        </div>
+      </div>
+    </article>
+
+    <p class="breath"><span class="dot" aria-hidden="true"></span>들숨 넷 · 날숨 여섯 — 호흡을 함께 고르셔도 좋습니다</p>
+  </section>
+
+  <section class="notes wrap" aria-label="세 곡에 담은 아홉 가지 소리">
+    <p class="notes-title">세 곡에 담은 아홉 가지 소리</p>
     <article class="note">
       <span class="num">01</span>
       <h3>옹달샘</h3>
@@ -415,6 +609,36 @@ audio{
       <h3>돌고래</h3>
       <p>먼 바다에서 건너오는 고요한 울림</p>
     </article>
+    <article class="note">
+      <span class="num">04</span>
+      <h3>해금</h3>
+      <p>두 줄 사이로 길게 끌어내는 깊은 숨결</p>
+    </article>
+    <article class="note">
+      <span class="num">05</span>
+      <h3>가야금</h3>
+      <p>열두 줄을 어루만지는 고운 울림</p>
+    </article>
+    <article class="note">
+      <span class="num">06</span>
+      <h3>새벽 바람</h3>
+      <p>날이 밝기 전 숲을 지나는 맑은 기운</p>
+    </article>
+    <article class="note">
+      <span class="num">07</span>
+      <h3>물결</h3>
+      <p>잔잔히 번지는 동그란 물무늬의 위로</p>
+    </article>
+    <article class="note">
+      <span class="num">08</span>
+      <h3>따뜻한 피아노</h3>
+      <p>마음을 어루만지는 부드러운 펠트 소리</p>
+    </article>
+    <article class="note">
+      <span class="num">09</span>
+      <h3>첼로</h3>
+      <p>낮게 길게 이어지는 포근한 숨결</p>
+    </article>
   </section>
 
   <p class="sign">노래와 타악기 없이, 편안한 잠과 쉼을 위하여</p>
@@ -428,25 +652,41 @@ audio{
 
 <script>
 (function(){
-  var audio=document.getElementById('audio');
-  var loopBtn=document.getElementById('loop');
-  var root=document.documentElement;
-  if(!audio) return;
-  function sync(){root.classList.toggle('is-playing',!audio.paused&&!audio.ended);}
-  audio.addEventListener('play',sync);
-  audio.addEventListener('pause',sync);
-  audio.addEventListener('ended',sync);
-  if(loopBtn){
-    loopBtn.addEventListener('click',function(){
-      audio.loop=!audio.loop;
-      loopBtn.setAttribute('aria-pressed',audio.loop?'true':'false');
+  var audioEls = Array.prototype.slice.call(document.querySelectorAll('audio'));
+  var root = document.documentElement;
+  if(!audioEls.length) return;
+  function sync(){
+    var any = false;
+    audioEls.forEach(function(a){
+      var on = !a.paused && !a.ended;
+      var plate = a.closest ? a.closest('.plate') : null;
+      if(plate) plate.classList.toggle('is-playing', on);
+      if(on) any = true;
     });
+    root.classList.toggle('is-playing', any);
   }
+  audioEls.forEach(function(a){
+    a.addEventListener('play', function(){
+      audioEls.forEach(function(b){ if(b !== a && !b.paused) b.pause(); });
+      sync();
+    });
+    a.addEventListener('pause', sync);
+    a.addEventListener('ended', sync);
+  });
+  document.querySelectorAll('.loop').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var a = document.getElementById(btn.getAttribute('data-loop-for'));
+      if(!a) return;
+      a.loop = !a.loop;
+      btn.setAttribute('aria-pressed', a.loop ? 'true' : 'false');
+      btn.setAttribute('title', a.loop ? '이 곡을 이어서 반복 재생합니다' : '반복 재생을 끕니다');
+    });
+  });
 })();
 </script>
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"MusicRecording","name":"빛이 수풀에 내려앉는 소리 — 暉林 치유 선율","url":"https://whirim.com/music/","duration":"PT2M57S","encodingFormat":"audio/mpeg","contentUrl":"https://whirim.com/music/whirim-healing-melody.mp3","inAlbum":{"@type":"Book","name":"暉林, 빛이 수풀에 내려앉다"},"byArtist":{"@type":"Organization","name":"휘림(暉林)","url":"https://whirim.com/"}}
+{"@context":"https://schema.org","@type":"MusicAlbum","name":"暉林 치유 선율 — 빛 · 바람 · 물","url":"https://whirim.com/music/","numTracks":3,"byArtist":{"@type":"Organization","name":"휘림(暉林)","url":"https://whirim.com/"},"track":[{"@type":"MusicRecording","position":1,"name":"빛이 수풀에 내려앉는 소리 — 暉林 치유 선율","duration":"PT2M57S","encodingFormat":"audio/mpeg","contentUrl":"https://whirim.com/music/whirim-healing-melody.mp3","inAlbum":{"@type":"Book","name":"暉林, 빛이 수풀에 내려앉다"}},{"@type":"MusicRecording","position":2,"name":"바람이 머무는 줄 — 暉林 해금 치유곡","duration":"PT3M0S","encodingFormat":"audio/mpeg","contentUrl":"https://whirim.com/music/whirim-haegeum-melody.mp3","inAlbum":{"@type":"Book","name":"暉林, 빛이 수풀에 내려앉다"}},{"@type":"MusicRecording","position":3,"name":"마음이 물과 같이 — 暉林 위로의 선율","duration":"PT2M58S","encodingFormat":"audio/mpeg","contentUrl":"https://whirim.com/music/whirim-like-water.mp3","inAlbum":{"@type":"Book","name":"暉林, 빛이 수풀에 내려앉다"}}]}
 </script>
 </body>
 </html>
