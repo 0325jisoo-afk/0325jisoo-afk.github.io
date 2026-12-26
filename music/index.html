@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAF8F3">
+<title>빛이 수풀에 내려앉는 소리 — 暉林 치유 선율 | 휘림</title>
+<meta name="description" content="《暉林, 빛이 수풀에 내려앉다》 독자를 위한 쉼의 음악. 맑은 옹달샘과 숲의 바람, 돌고래의 잔잔한 울림을 담은 휘림의 순수 창작 치유 연주곡입니다.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://whirim.com/music/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="/img/favicon.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@300;400;500&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&display=swap">
+
+<meta property="og:type" content="music.song">
+<meta property="og:site_name" content="휘림 Whirim">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://whirim.com/music/">
+<meta property="og:title" content="빛이 수풀에 내려앉는 소리 — 暉林 치유 선율">
+<meta property="og:description" content="《暉林, 빛이 수풀에 내려앉다》 독자를 위한 쉼의 음악. 책장을 넘기며 천천히 숨을 고르는 시간.">
+<meta property="og:image" content="https://whirim.com/img/hero-nature.jpg">
+<meta property="og:image:alt" content="아침 햇살이 스며드는 고요한 편백 숲과 이끼 낀 자연석">
+<meta property="music:duration" content="177">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="빛이 수풀에 내려앉는 소리 — 暉林 치유 선율">
+<meta name="twitter:description" content="《暉林, 빛이 수풀에 내려앉다》 독자를 위한 쉼의 음악. 순수 창작 치유 연주곡.">
+<meta name="twitter:image" content="https://whirim.com/img/hero-nature.jpg">
+
+<style>
+:root{
+  --ivory:#FAF8F3;
+  --forest:#1E352A;
+  --forest-80:rgba(30,53,42,.82);
+  --forest-70:rgba(30,53,42,.70);
+  --forest-50:rgba(30,53,42,.52);
+  --gold:#B79A63;
+  --gold-line:rgba(183,154,99,.46);
+  --hair:rgba(30,53,42,.11);
+  --serif:'Hahmlet',serif;
+  --latin:'Bodoni Moda',serif;
+  --sans:'Pretendard Variable','Pretendard',system-ui,-apple-system,'Apple SD Gothic Neo',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;color-scheme:light;max-width:100%;overflow-x:clip}
+body{
+  margin:0;
+  min-height:100vh;
+  min-height:100dvh;
+  background:var(--ivory);
+  color:var(--forest);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.8;
+  letter-spacing:-.01em;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  touch-action:manipulation;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+::selection{background:rgba(183,154,99,.26)}
+a:focus-visible,button:focus-visible,audio:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+
+.aura{
+  position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(62% 46% at 50% -4%,rgba(183,154,99,.20),rgba(183,154,99,0) 70%),
+    radial-gradient(46% 38% at 6% 92%,rgba(30,53,42,.075),rgba(30,53,42,0) 72%),
+    radial-gradient(42% 36% at 96% 72%,rgba(183,154,99,.11),rgba(183,154,99,0) 72%);
+}
+
+.wrap{width:min(100% - 2.6rem,690px);max-width:100%;margin-inline:auto}
+@media(max-width:520px){.wrap{width:min(100% - 2.1rem,690px)}}
+
+/* ---------- top ---------- */
+.top{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-top:clamp(1.15rem,3.4vw,1.7rem)}
+.brand{display:inline-flex;align-items:baseline;gap:.72rem;line-height:1}
+.brand .cn{font-family:var(--serif);font-weight:500;font-size:1.08rem;letter-spacing:.16em;color:var(--forest)}
+.brand .en{font-family:var(--latin);font-size:.68rem;letter-spacing:.4em;color:var(--gold);padding-left:.05rem}
+.top-nav a{font-family:var(--sans);font-size:.74rem;letter-spacing:.12em;color:var(--forest-70);padding-bottom:.15rem;border-bottom:1px solid transparent;transition:color .25s,border-color .25s}
+.top-nav a:hover{color:var(--forest);border-color:var(--gold-line)}
+
+/* ---------- hero ---------- */
+.hero{text-align:center;padding-top:clamp(1.4rem,5vw,2.4rem)}
+
+.arch-wrap{position:relative;display:inline-block;isolation:isolate;margin-bottom:clamp(1.5rem,4.6vw,2.1rem)}
+.halo{
+  position:absolute;left:50%;top:50%;width:168%;aspect-ratio:1;z-index:-2;pointer-events:none;
+  transform:translate(-50%,-50%) scale(.9);
+  background:radial-gradient(circle,rgba(183,154,99,.42) 0%,rgba(183,154,99,.16) 42%,rgba(183,154,99,0) 68%);
+  filter:blur(10px);
+  opacity:.62;
+  transition:opacity .8s ease;
+  animation:breathe 10s ease-in-out infinite;
+  animation-play-state:paused;
+}
+.ring{
+  position:absolute;inset:-9px;z-index:-1;pointer-events:none;
+  border:1px solid var(--gold-line);
+  border-radius:999px 999px 18px 18px;
+}
+.ring::after{
+  content:"";position:absolute;inset:-8px;
+  border:1px solid rgba(183,154,99,.20);
+  border-radius:999px 999px 24px 24px;
+}
+.arch{
+  position:relative;margin:0;overflow:hidden;
+  width:clamp(158px,38vw,214px);aspect-ratio:.76;
+  border-radius:999px 999px 12px 12px;
+  background:var(--ivory);
+  box-shadow:0 30px 55px -34px rgba(30,53,42,.5);
+}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:50% 46%;transform:scale(1.02)}
+.arch::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(250,248,243,0) 44%,rgba(250,248,243,.42) 80%,rgba(250,248,243,.94) 100%);
+  box-shadow:inset 0 0 0 1px rgba(250,248,243,.35);
+  border-radius:inherit;
+}
+
+.title{
+  margin:0;
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:clamp(1.52rem,5.5vw,2.42rem);
+  line-height:1.42;
+  letter-spacing:.005em;
+  color:var(--forest);
+  word-break:keep-all;
+}
+.title span{
+  display:block;
+  margin-top:.7rem;
+  font-size:clamp(.9rem,2.6vw,1.06rem);
+  font-weight:400;
+  letter-spacing:.3em;
+  padding-left:.3em;
+  color:var(--gold);
+}
+.subtitle{
+  margin:clamp(.7rem,2.4vw,1rem) 0 0;
+  font-family:var(--serif);
+  font-weight:300;
+  font-size:clamp(.8rem,2.4vw,.92rem);
+  letter-spacing:.03em;
+  color:var(--forest-70);
+  word-break:keep-all;
+}
+
+.orn{display:block;width:128px;margin:clamp(1.25rem,4vw,1.7rem) auto clamp(1.1rem,3.6vw,1.5rem);color:var(--gold)}
+
+.poem{
+  margin:0 auto;
+  max-width:34rem;
+  font-family:var(--serif);
+  font-weight:300;
+  font-size:clamp(.93rem,2.7vw,1.06rem);
+  line-height:2.12;
+  letter-spacing:.01em;
+  color:var(--forest-80);
+  word-break:keep-all;
+}
+
+/* ---------- player ---------- */
+.player{
+  margin:clamp(1.7rem,5.4vw,2.4rem) auto 0;
+  max-width:522px;
+  text-align:left;
+  padding:clamp(1.05rem,3.8vw,1.45rem) clamp(1rem,4vw,1.55rem) clamp(1rem,3.4vw,1.25rem);
+  background:rgba(255,255,255,.58);
+  border:1px solid var(--gold-line);
+  border-radius:26px;
+  box-shadow:0 34px 60px -44px rgba(30,53,42,.5),inset 0 1px 0 rgba(255,255,255,.75);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+}
+.p-head{display:flex;align-items:center;justify-content:space-between;gap:.9rem;margin-bottom:.85rem}
+.p-name{margin:0;font-family:var(--serif);font-weight:500;font-size:.97rem;letter-spacing:.02em;color:var(--forest);line-height:1.5}
+.p-meta{margin:.2rem 0 0;font-size:.72rem;letter-spacing:.09em;color:var(--forest-50);line-height:1.5}
+
+.loop{
+  display:inline-flex;align-items:center;gap:.42rem;flex:0 0 auto;
+  padding:.48rem .88rem .48rem .78rem;
+  border-radius:999px;
+  border:1px solid rgba(30,53,42,.22);
+  background:transparent;
+  font-family:var(--sans);font-size:.73rem;letter-spacing:.09em;line-height:1.2;
+  color:var(--forest);
+  cursor:pointer;
+  transition:background .25s,color .25s,border-color .25s;
+  -webkit-tap-highlight-color:transparent;
+}
+.loop svg{width:15px;height:15px;flex:0 0 auto;transition:color .25s}
+.loop:hover{border-color:var(--gold)}
+.loop[aria-pressed="true"]{background:var(--forest);border-color:var(--forest);color:#F7F2E8}
+.loop[aria-pressed="true"] svg{color:var(--gold)}
+
+.audio-slot{
+  border-radius:999px;
+  padding:3px;
+  background:linear-gradient(180deg,rgba(30,53,42,.055),rgba(30,53,42,.015));
+  border:1px solid var(--hair);
+}
+audio{
+  display:block;width:100%;height:50px;
+  border-radius:999px;
+  accent-color:var(--forest);
+  color-scheme:light;
+}
+
+.breath{
+  display:flex;align-items:center;justify-content:center;gap:.55rem;
+  margin:.85rem 0 0;
+  font-size:.71rem;letter-spacing:.08em;color:var(--forest-50);line-height:1.6;text-align:center;
+}
+.breath .dot{
+  display:inline-block;flex:0 0 auto;width:5px;height:5px;border-radius:50%;
+  background:var(--gold);
+}
+.is-playing .breath .dot{animation:glow 5s ease-in-out infinite}
+
+/* ---------- notes ---------- */
+.notes{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(.8rem,3vw,1.6rem);
+  margin-top:clamp(2.5rem,7vw,3.5rem);
+  padding-top:clamp(1.4rem,4vw,1.9rem);
+  border-top:1px solid var(--hair);
+  text-align:center;
+}
+.note{position:relative;padding:0 .3rem}
+.note .num{display:block;font-family:var(--latin);font-size:.68rem;letter-spacing:.28em;color:var(--gold);line-height:1}
+.note h3{margin:.55rem 0 .35rem;font-family:var(--serif);font-weight:500;font-size:.93rem;letter-spacing:.14em;color:var(--forest);line-height:1.5}
+.note p{margin:0;font-size:.78rem;line-height:1.85;letter-spacing:.01em;color:var(--forest-70);word-break:keep-all}
+@media(max-width:560px){
+  .notes{grid-template-columns:1fr;gap:1.15rem}
+  .note{padding:1.15rem 0 0;border-top:1px solid rgba(30,53,42,.06)}
+  .note:first-child{padding-top:0;border-top:0}
+}
+
+.sign{
+  margin:clamp(2rem,6vw,2.8rem) auto 0;
+  text-align:center;
+  font-family:var(--serif);font-weight:300;font-size:.84rem;letter-spacing:.14em;
+  color:var(--forest-70);
+}
+
+/* ---------- footer ---------- */
+.foot{
+  margin-top:clamp(2.2rem,6vw,3.2rem);
+  padding:clamp(1.6rem,4.5vw,2.1rem) 0 calc(2.2rem + env(safe-area-inset-bottom));
+  border-top:1px solid var(--hair);
+  text-align:center;
+}
+.back{
+  display:inline-flex;align-items:center;gap:.5rem;
+  font-family:var(--serif);font-weight:400;font-size:.88rem;letter-spacing:.1em;
+  color:var(--forest);
+  padding-bottom:.28rem;border-bottom:1px solid var(--gold-line);
+  transition:color .25s,border-color .25s;
+}
+.back:hover{color:var(--gold);border-color:var(--gold)}
+.foot-line{margin:1.15rem 0 0;font-size:.79rem;letter-spacing:.05em;color:var(--forest-70);line-height:1.9}
+.foot-line a{border-bottom:1px solid transparent;transition:color .25s,border-color .25s}
+.foot-line a:hover{color:var(--forest);border-color:var(--gold-line)}
+.copy{margin:.65rem 0 0;font-size:.68rem;letter-spacing:.09em;color:var(--forest-50);line-height:1.8}
+
+/* ---------- motion ---------- */
+@keyframes breathe{
+  0%{transform:translate(-50%,-50%) scale(.9);opacity:.55}
+  40%{transform:translate(-50%,-50%) scale(1.09);opacity:.92}
+  100%{transform:translate(-50%,-50%) scale(.9);opacity:.55}
+}
+@keyframes glow{
+  0%,100%{opacity:.4;transform:scale(.85)}
+  40%{opacity:1;transform:scale(1.35)}
+}
+.is-playing .halo{animation-play-state:running;opacity:1}
+.is-playing .arch img{animation:drift 28s ease-in-out infinite alternate}
+@keyframes drift{
+  from{transform:scale(1.02)}
+  to{transform:scale(1.09)}
+}
+@media(prefers-reduced-motion:reduce){
+  .halo,.is-playing .halo,.is-playing .arch img,.is-playing .breath .dot{animation:none}
+  *{transition-duration:.01ms !important}
+}
+</style>
+</head>
+<body>
+<div class="aura" aria-hidden="true"></div>
+
+<header class="top wrap">
+  <a class="brand" href="https://whirim.com/" aria-label="휘림 홈페이지">
+    <span class="cn">暉林</span><span class="en">WHIRIM</span>
+  </a>
+  <nav class="top-nav" aria-label="상위 페이지"><a href="https://whirim.com/">홈페이지</a></nav>
+</header>
+
+<main class="wrap">
+  <section class="hero" aria-labelledby="page-title">
+    <div class="arch-wrap">
+      <span class="halo" aria-hidden="true"></span>
+      <span class="ring" aria-hidden="true"></span>
+      <figure class="arch">
+        <img src="/img/hero-nature.jpg" alt="아침 햇살이 스며드는 고요한 편백 숲과 이끼 낀 자연석" width="1344" height="756" fetchpriority="high">
+      </figure>
+    </div>
+
+    <h1 class="title" id="page-title">빛이 수풀에 내려앉는 소리<span>— 暉林 치유 선율</span></h1>
+    <p class="subtitle">《暉林, 빛이 수풀에 내려앉다》 · 독자를 위한 쉼의 음악</p>
+
+    <svg class="orn" viewBox="0 0 140 12" fill="none" aria-hidden="true">
+      <path d="M0 6h52" stroke="currentColor" stroke-width="1" opacity=".55"/>
+      <path d="M88 6h52" stroke="currentColor" stroke-width="1" opacity=".55"/>
+      <path d="M70 1.2 75 6l-5 4.8L65 6z" stroke="currentColor" stroke-width="1"/>
+      <circle cx="58" cy="6" r="1.5" fill="currentColor" opacity=".75"/>
+      <circle cx="82" cy="6" r="1.5" fill="currentColor" opacity=".75"/>
+    </svg>
+
+    <p class="poem">책장을 넘기며 천천히 숨을 고르는 시간.<br>맑은 옹달샘과 숲의 바람,<br>돌고래의 잔잔한 울림을 담은 순수 창작 치유 연주곡입니다.</p>
+
+    <section class="player" aria-label="치유 선율 감상">
+      <div class="p-head">
+        <div class="p-info">
+          <p class="p-name">빛이 수풀에 내려앉는 소리</p>
+          <p class="p-meta">순수 창작 치유 연주곡 <span aria-hidden="true">·</span> 2분 57초</p>
+        </div>
+        <button class="loop" id="loop" type="button" aria-pressed="false" title="한 곡을 이어서 반복 재생합니다">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M17 2.5 20.5 6 17 9.5"/>
+            <path d="M3.5 11.5V10a4 4 0 0 1 4-4h13"/>
+            <path d="M7 21.5 3.5 18 7 14.5"/>
+            <path d="M20.5 12.5V14a4 4 0 0 1-4 4h-13"/>
+          </svg>
+          <span>반복</span>
+        </button>
+      </div>
+
+      <div class="audio-slot">
+        <audio id="audio" controls preload="metadata" src="whirim-healing-melody.mp3">
+          이 브라우저는 오디오 재생을 지원하지 않습니다. <a href="whirim-healing-melody.mp3">음원 파일 열기</a>
+        </audio>
+      </div>
+
+      <p class="breath"><span class="dot" aria-hidden="true"></span>들숨 넷 · 날숨 여섯 — 호흡을 함께 고르셔도 좋습니다</p>
+    </section>
+  </section>
+
+  <section class="notes" aria-label="음악에 담은 세 가지 소리">
+    <article class="note">
+      <span class="num">01</span>
+      <h3>옹달샘</h3>
+      <p>맑은 물이 돌을 어루만지는 잔잔한 소리</p>
+    </article>
+    <article class="note">
+      <span class="num">02</span>
+      <h3>편백 숲</h3>
+      <p>아침 바람이 나뭇잎을 지나가는 소리</p>
+    </article>
+    <article class="note">
+      <span class="num">03</span>
+      <h3>돌고래</h3>
+      <p>먼 바다에서 건너오는 고요한 울림</p>
+    </article>
+  </section>
+
+  <p class="sign">노래와 타악기 없이, 편안한 잠과 쉼을 위하여</p>
+</main>
+
+<footer class="foot wrap">
+  <a class="back" href="https://whirim.com/"><span aria-hidden="true">←</span> 휘림 홈페이지로</a>
+  <p class="foot-line">휘림(暉林) · <a href="tel:+82624128268">062-412-8268</a> · <a href="mailto:jisu@whirim.com">jisu@whirim.com</a></p>
+  <p class="copy">© 2026 휘림(暉林) WHIRIM. 《暉林, 빛이 수풀에 내려앉다》 독자를 위하여.</p>
+</footer>
+
+<script>
+(function(){
+  var audio=document.getElementById('audio');
+  var loopBtn=document.getElementById('loop');
+  var root=document.documentElement;
+  if(!audio) return;
+  function sync(){root.classList.toggle('is-playing',!audio.paused&&!audio.ended);}
+  audio.addEventListener('play',sync);
+  audio.addEventListener('pause',sync);
+  audio.addEventListener('ended',sync);
+  if(loopBtn){
+    loopBtn.addEventListener('click',function(){
+      audio.loop=!audio.loop;
+      loopBtn.setAttribute('aria-pressed',audio.loop?'true':'false');
+    });
+  }
+})();
+</script>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"MusicRecording","name":"빛이 수풀에 내려앉는 소리 — 暉林 치유 선율","url":"https://whirim.com/music/","duration":"PT2M57S","encodingFormat":"audio/mpeg","contentUrl":"https://whirim.com/music/whirim-healing-melody.mp3","inAlbum":{"@type":"Book","name":"暉林, 빛이 수풀에 내려앉다"},"byArtist":{"@type":"Organization","name":"휘림(暉林)","url":"https://whirim.com/"}}
+</script>
+</body>
+</html>
