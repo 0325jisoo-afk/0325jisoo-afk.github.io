@@ -22,13 +22,13 @@
 <meta property="og:url" content="https://whirim.com/music/">
 <meta property="og:title" content="빛이 수풀에 내려앉는 소리 — 暉林 치유 선율">
 <meta property="og:description" content="《暉林, 빛이 수풀에 내려앉다》 독자를 위한 쉼의 음악. 책장을 넘기며 천천히 숨을 고르는 시간.">
-<meta property="og:image" content="https://whirim.com/img/hero-nature.jpg">
-<meta property="og:image:alt" content="아침 햇살이 스며드는 고요한 편백 숲과 이끼 낀 자연석">
+<meta property="og:image" content="https://whirim.com/music/hinoki-forest.jpg">
+<meta property="og:image:alt" content="아침 햇살이 편백 숲과 맑은 옹달샘에 내려앉는 모습을 그린 그림">
 <meta property="music:duration" content="177">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="빛이 수풀에 내려앉는 소리 — 暉林 치유 선율">
 <meta name="twitter:description" content="《暉林, 빛이 수풀에 내려앉다》 독자를 위한 쉼의 음악. 순수 창작 치유 연주곡.">
-<meta name="twitter:image" content="https://whirim.com/img/hero-nature.jpg">
+<meta name="twitter:image" content="https://whirim.com/music/hinoki-forest.jpg">
 
 <style>
 :root{
@@ -96,8 +96,7 @@ a:focus-visible,button:focus-visible,audio:focus-visible{outline:2px solid var(-
   filter:blur(10px);
   opacity:.62;
   transition:opacity .8s ease;
-  animation:breathe 10s ease-in-out infinite;
-  animation-play-state:paused;
+  animation:breathe 11s ease-in-out infinite;
 }
 .ring{
   position:absolute;inset:-9px;z-index:-1;pointer-events:none;
@@ -116,12 +115,51 @@ a:focus-visible,button:focus-visible,audio:focus-visible{outline:2px solid var(-
   background:var(--ivory);
   box-shadow:0 30px 55px -34px rgba(30,53,42,.5);
 }
-.arch img{width:100%;height:100%;object-fit:cover;object-position:50% 46%;transform:scale(1.02)}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:50% 46%;transform-origin:50% 58%;animation:drift 46s ease-in-out infinite alternate;will-change:transform}
 .arch::after{
   content:"";position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(180deg,rgba(250,248,243,0) 44%,rgba(250,248,243,.42) 80%,rgba(250,248,243,.94) 100%);
   box-shadow:inset 0 0 0 1px rgba(250,248,243,.35);
   border-radius:inherit;
+}
+.dew{position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:inherit}
+.dew i{
+  position:absolute;top:-12%;left:var(--x);
+  width:var(--w);height:calc(var(--w) * 3.4);
+  border-radius:50% 50% 50% 50% / 62% 62% 38% 38%;
+  background:linear-gradient(to bottom,rgba(255,255,255,0) 0%,rgba(255,255,255,.78) 60%,rgba(255,255,255,.96) 100%);
+  box-shadow:0 0 6px rgba(255,255,255,.42);
+  opacity:0;filter:blur(.25px);
+  animation:dew-fall var(--d) cubic-bezier(.45,0,.62,.92) infinite;
+  animation-delay:var(--dl);
+  will-change:top,opacity,transform;
+}
+.dew i:nth-child(1){--x:14%;--w:2px;--d:13s;--dl:-1s;--dx:6px}
+.dew i:nth-child(2){--x:27%;--w:1.5px;--d:17s;--dl:-8s;--dx:-5px}
+.dew i:nth-child(3){--x:41%;--w:2.5px;--d:15s;--dl:-4s;--dx:5px}
+.dew i:nth-child(4){--x:52%;--w:1.5px;--d:19s;--dl:-13s;--dx:-4px}
+.dew i:nth-child(5){--x:63%;--w:2px;--d:14s;--dl:-6s;--dx:7px}
+.dew i:nth-child(6){--x:74%;--w:1.5px;--d:18s;--dl:-11s;--dx:-6px}
+.dew i:nth-child(7){--x:84%;--w:2.5px;--d:16s;--dl:-3s;--dx:4px}
+.dew i:nth-child(8){--x:34%;--w:1.5px;--d:21s;--dl:-16s;--dx:-3px}
+.dew i:nth-child(9){--x:68%;--w:1.5px;--d:22s;--dl:-19s;--dx:3px}
+.sheen{
+  position:absolute;top:-10%;bottom:-10%;left:-95%;width:85%;pointer-events:none;
+  background:linear-gradient(90deg,rgba(255,248,225,0) 0%,rgba(255,248,225,.30) 50%,rgba(255,248,225,0) 100%);
+  transform:skewX(-14deg);filter:blur(2px);mix-blend-mode:soft-light;opacity:0;
+  animation:sheen 17s ease-in-out infinite;
+}
+@keyframes dew-fall{
+  0%{top:-12%;opacity:0;transform:translateX(0) scaleY(1)}
+  8%{opacity:0}
+  18%{opacity:.82}
+  72%{opacity:.55}
+  100%{top:102%;opacity:0;transform:translateX(var(--dx,5px)) scaleY(.82)}
+}
+@keyframes sheen{
+  0%,58%{left:-95%;opacity:0}
+  68%{opacity:.9}
+  100%{left:115%;opacity:0}
 }
 
 .title{
@@ -281,14 +319,19 @@ audio{
   0%,100%{opacity:.4;transform:scale(.85)}
   40%{opacity:1;transform:scale(1.35)}
 }
-.is-playing .halo{animation-play-state:running;opacity:1}
-.is-playing .arch img{animation:drift 28s ease-in-out infinite alternate}
+@keyframes breathe-on{
+  0%{transform:translate(-50%,-50%) scale(.92);opacity:.62}
+  40%{transform:translate(-50%,-50%) scale(1.11);opacity:.98}
+  100%{transform:translate(-50%,-50%) scale(.92);opacity:.62}
+}
+.is-playing .halo{animation-name:breathe-on}
 @keyframes drift{
-  from{transform:scale(1.02)}
-  to{transform:scale(1.09)}
+  from{transform:scale(1.03) translate3d(0,0,0)}
+  to{transform:scale(1.13) translate3d(0,-1.5%,0)}
 }
 @media(prefers-reduced-motion:reduce){
-  .halo,.is-playing .halo,.is-playing .arch img,.is-playing .breath .dot{animation:none}
+  .halo,.is-playing .halo,.arch img,.dew i,.sheen,.is-playing .breath .dot{animation:none}
+  .sheen{opacity:0}
   *{transition-duration:.01ms !important}
 }
 </style>
@@ -309,7 +352,9 @@ audio{
       <span class="halo" aria-hidden="true"></span>
       <span class="ring" aria-hidden="true"></span>
       <figure class="arch">
-        <img src="/img/hero-nature.jpg" alt="아침 햇살이 스며드는 고요한 편백 숲과 이끼 낀 자연석" width="1344" height="756" fetchpriority="high">
+        <img src="hinoki-forest.jpg" alt="아침 햇살이 편백 숲과 맑은 옹달샘에 내려앉는 모습을 그린 그림" width="832" height="1248" fetchpriority="high">
+        <span class="dew" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="sheen" aria-hidden="true"></span>
       </figure>
     </div>
 
