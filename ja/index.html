@@ -700,6 +700,12 @@ section{position:relative}
   color:var(--char);white-space:nowrap;
 }
 .f-copy{margin-top:1.1rem;font-size:.78rem;color:var(--char-70);line-height:1.8}
+.f-feature{display:flex;flex-wrap:wrap;align-items:baseline;gap:.45rem 2.2rem;margin-top:1.35rem}
+.f-feature a{display:inline-flex;align-items:baseline;gap:.55rem;color:var(--char-70);transition:color .25s}
+.f-feature .k{font-family:var(--serif);font-weight:600;font-size:.82rem;letter-spacing:.12em;color:var(--char);border-bottom:1px solid var(--sage-30);padding-bottom:.14rem;transition:border-color .25s,color .25s}
+.f-feature .t{font-size:.76rem;letter-spacing:.01em;color:var(--char-70)}
+.f-feature a:hover .k{border-color:var(--sage);color:var(--sage)}
+.f-feature a:hover .t{color:var(--char)}
 
 /* ── 모바일 하단 바 ────────────────────────────────── */
 .mobar{
@@ -1474,6 +1480,11 @@ body.cert-open{overflow:hidden}
       </div>
       <p class="f-wordmark">WHIRIM&nbsp;Dr.</p>
     </div>
+
+    <nav class="f-feature" aria-label="暉林の書籍と癒しの旋律">
+      <a href="/book/"><span class="k">書籍</span><span class="t">暉林, 빛이 수풀에 내려앉다</span></a>
+      <a href="/music/"><span class="k">癒しの旋律</span><span class="t">빛이 수풀에 내려앉는 소리</span></a>
+    </nav>
 
     <p class="f-copy">
       © 2026 ソン・ジス ヒーリングハウス · 皇后ヒノキ · 暉林。写真と文章は実際の製作現場と製品を収めています。
