@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<!-- 외부 퍼가기(iframe)·저장·복사 방지 — head 최상단에서 먼저 실행 -->
+<script>
+(function(){
+  var root = document.documentElement;
+  /* 1) iframe 등에 퍼가기(임베드)되면 내용을 숨기고 최상위 창을 원래 주소로 돌립니다. */
+  function frameGuard(){
+    var framed = false;
+    try { framed = (window.top !== window.self); } catch(err){ framed = true; }
+    if(framed){
+      try { root.style.display = 'none'; } catch(err){}
+      try { window.top.location = window.self.location.href; }
+      catch(err){ try { window.top.location.replace(window.self.location.href); } catch(err2){} }
+    }
+  }
+  frameGuard();
+  window.addEventListener('DOMContentLoaded', frameGuard);
+  setInterval(frameGuard, 800);
+  /* 2) 오른쪽 메뉴·끌어가기·선택·복사·저장 단축키 차단 (버튼·스크롤·재생 슬라이더는 그대로 동작) */
+  document.addEventListener('contextmenu', function(e){ e.preventDefault(); }, true);
+  document.addEventListener('dragstart', function(e){ e.preventDefault(); }, true);
+  document.addEventListener('selectstart', function(e){
+    var t = e.target;
+    if(t && t.closest && t.closest('input,textarea,select,[contenteditable]')) return;
+    e.preventDefault();
+  }, true);
+  document.addEventListener('copy', function(e){ e.preventDefault(); }, true);
+  document.addEventListener('cut', function(e){ e.preventDefault(); }, true);
+  document.addEventListener('keydown', function(e){
+    var k = (e.key || '').toLowerCase();
+    if(e.key === 'F12'){ e.preventDefault(); e.stopPropagation(); return; }
+    if(e.ctrlKey || e.metaKey){
+      if(!e.altKey && (k === 's' || k === 'u')){ e.preventDefault(); e.stopPropagation(); return; }
+      if(e.shiftKey && (k === 'i' || k === 'j' || k === 'c')){ e.preventDefault(); e.stopPropagation(); return; }
+    }
+  }, true);
+  /* 3) 모든 이미지·미디어에 저장 방지 속성을 한 번 더 강제 */
+  document.addEventListener('DOMContentLoaded', function(){
+    var imgs = document.querySelectorAll('img');
+    for(var i = 0; i < imgs.length; i++){ imgs[i].setAttribute('draggable', 'false'); }
+    var medias = document.querySelectorAll('audio,video');
+    for(var j = 0; j < medias.length; j++){
+      medias[j].setAttribute('controlslist', 'nodownload noplaybackrate noremoteplayback');
+      medias[j].setAttribute('disablepictureinpicture', '');
+      medias[j].setAttribute('disableremoteplayback', '');
+      medias[j].setAttribute('draggable', 'false');
+    }
+  });
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F7F2E8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131913" media="(prefers-color-scheme: dark)">
+<title>황후편백 · 휘림 공식 쇼룸 — 편백 가구·불단 사진과 릴스, 치유 선율 | 휘림</title>
+<meta name="description" content="황후편백 · 휘림 공식 쇼룸. 국산 60년 편백나무로 짓는 편백가구와 불단·영가단, 온수침대·온열쇼파·협탁·옷장의 실제 제작 사진 8장과 릴스 영상 3편, 열 곡의 치유 선율을 한 화면에서 둘러봅니다.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="robots" content="noai, noimageai">
+<link rel="canonical" href="https://whirim.com/showroom/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="/img/favicon.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;600;700&family=Bodoni+Moda:wght@400;500;600&display=swap">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="휘림 Whirim">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://whirim.com/showroom/">
+<meta property="og:title" content="황후편백 · 휘림 공식 쇼룸 — 사진과 릴스, 치유 선율">
+<meta property="og:description" content="국산 60년 편백나무로 짓는 편백가구와 불단·영가단, 온수침대·온열쇼파·협탁·옷장의 실제 제작 사진 8장과 릴스 영상 3편, 열 곡의 치유 선율.">
+<meta property="og:image" content="https://whirim.com/showroom/media/hero-plaque.webp">
+<meta property="og:image:alt" content="편백나무에 붙은 황후편백 골드 명패 — Designed by Dr. Whirim">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CollectionPage","name":"황후편백 · 휘림 공식 쇼룸","url":"https://whirim.com/showroom/","description":"국산 60년 편백나무로 짓는 편백가구와 불단·영가단, 온수침대·온열쇼파·협탁·옷장의 실제 제작 사진과 릴스 영상, 치유 선율 안내.","isPartOf":{"@type":"WebSite","name":"휘림 Whirim","url":"https://whirim.com/"},"about":{"@type":"Organization","name":"휘림(暉林)","url":"https://whirim.com/","telephone":"+82-62-412-8268"}}
+</script>
+<style>
+/*
+  황후편백 · 휘림 공식 쇼룸 (https://whirim.com/showroom/)
+  바탕은 따뜻한 편백 아이보리(#F7F2E8), 상영실은 깊은 포레스트 그린(#1C3226),
+  금빛은 브러시드 골드(#C9A45C · #E0BE7E). 여백과 가는 금빛 괘선으로만 나눈다.
+  모바일·데스크톱 모두 세로로 쭉 내려보며 한 번에 감상하도록 가로 스크롤을 두지 않는다.
+*/
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  color-scheme:light dark;
+  --bg:#F7F2E8;
+  --bg-2:#EFE8D9;
+  --ink:#2A251F;
+  --muted:#5B5346;
+  --accent:#1E3A2C;
+  --gold-ink:#755723;
+  --line:rgba(42,37,31,.15);
+  --btn-bg:#1E3A2C;
+  --btn-fg:#F7F2E8;
+  --btn-bd:#1E3A2C;
+  --btn-line-fg:#1E3A2C;
+  --card:#FBF8F1;
+  --top-bg:rgba(247,242,232,.93);
+
+  --green:#1C3226;
+  --deep:#16281E;
+  --gold:#C9A45C;
+  --gold-lt:#E0BE7E;
+  --ivory-t:#F5EFE2;
+  --mint:#C2CEBE;
+  --faint:#9FB0A1;
+
+  --serif:'Hahmlet',serif;
+  --sans:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+  --lat:'Bodoni Moda',Georgia,serif;
+  --wrap:760px;
+  --pad:20px;
+}
+
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#131913;
+    --bg-2:#101511;
+    --ink:#ECE5D6;
+    --muted:#B4C0AF;
+    --accent:#F0DFB9;
+    --gold-ink:#D8B56D;
+    --line:rgba(236,229,214,.18);
+    --btn-bg:#2C4A3A;
+    --btn-fg:#F5EFE2;
+    --btn-bd:#C9A45C;
+    --btn-line-fg:#F0DFB9;
+    --card:#1A231C;
+    --top-bg:rgba(19,25,19,.93);
+  }
+}
+
+html{
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+  scroll-behavior:smooth;
+  background:var(--bg);
+}
+body{
+  font-family:var(--sans);
+  font-size:18px;
+  line-height:1.62;
+  color:var(--ink);
+  background:var(--bg);
+  overflow-x:clip;
+  -webkit-font-smoothing:antialiased;
+  overflow-wrap:anywhere;
+  word-break:keep-all;
+}
+body.noscroll{overflow:hidden}
+img,video,audio,svg{max-width:100%}
+img,video{-webkit-user-drag:none;user-drag:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+a{color:inherit}
+button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+a,button,video,audio{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+section[id]{scroll-margin-top:calc(56px + env(safe-area-inset-top))}
+
+/* ── 상단 띠 ─────────────────────────────────────────── */
+.top{
+  position:sticky;top:0;z-index:40;
+  padding-top:env(safe-area-inset-top);
+  background:var(--top-bg);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.top-in{
+  max-width:var(--wrap);margin:0 auto;
+  display:flex;align-items:center;gap:4px;
+  padding:2px 14px 2px var(--pad);min-height:52px;
+}
+.mark{
+  font-family:var(--serif);font-weight:700;font-size:1rem;letter-spacing:-.01em;
+  color:var(--accent);text-decoration:none;white-space:nowrap;
+  display:inline-flex;align-items:center;min-height:44px;
+}
+.mark i{font-style:normal;color:var(--gold);margin:0 3px}
+.top nav{margin-left:auto;display:flex;gap:0}
+.top nav a{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:44px;min-width:44px;padding:0 9px;
+  text-decoration:none;color:var(--muted);
+  font-size:.92rem;font-weight:600;letter-spacing:0;
+  white-space:nowrap;
+  position:relative;
+}
+.top nav a.on{color:var(--accent)}
+.top nav a.on::after{
+  content:"";position:absolute;left:9px;right:9px;bottom:5px;height:2px;
+  background:var(--gold);border-radius:1px;
+}
+
+/* ── 히어로 ─────────────────────────────────────────── */
+.hero-photo{display:block;background:#E8E0D0}
+.hero-photo img{
+  display:block;width:100%;height:auto;max-height:64vh;
+  object-fit:cover;object-position:50% 50%;
+}
+.hero-copy{padding-top:28px;padding-bottom:34px;text-align:center}
+.hero-copy h1{
+  font-family:var(--serif);font-weight:700;
+  font-size:clamp(2rem,7.4vw,2.5rem);line-height:1.2;letter-spacing:.01em;
+  color:var(--accent);
+}
+.poem{
+  font-family:var(--serif);font-weight:500;
+  font-size:clamp(1.14rem,4.7vw,1.34rem);line-height:1.5;
+  color:var(--accent);margin-top:10px;letter-spacing:.005em;
+}
+.lead{
+  font-size:1rem;line-height:1.6;color:var(--muted);
+  margin:8px auto 0;max-width:27em;text-wrap:balance;
+}
+.jump{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:24px}
+.btn-line{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:50px;padding:0 22px;
+  border:1px solid var(--btn-bd);border-radius:2px;
+  font-size:1rem;font-weight:700;text-decoration:none;letter-spacing:0;
+  color:var(--btn-line-fg);background:transparent;
+  transition:background .15s ease,transform .1s ease;
+}
+.btn-line.solid{background:var(--btn-bg);color:var(--btn-fg)}
+.btn-line:active{transform:translateY(1px);background:rgba(201,164,92,.16)}
+.btn-line.solid:active{background:var(--btn-bg);opacity:.9}
+.creed{
+  margin-top:22px;font-size:.87rem;line-height:1.7;font-weight:500;
+  color:var(--gold-ink);letter-spacing:.01em;
+  display:flex;flex-wrap:wrap;justify-content:center;gap:0 18px;
+}
+.creed span{white-space:nowrap}
+.creed span i{font-style:normal;color:var(--gold);margin:0 4px}
+
+/* ── 섹션 머리 ───────────────────────────────────────── */
+.sec-head{display:flex;align-items:flex-start;gap:12px;padding-bottom:18px}
+.sec-no{
+  font-family:var(--lat);font-weight:500;font-size:1.9rem;line-height:1;
+  color:var(--gold-ink);padding-top:2px;flex:0 0 auto;
+}
+.sec-head h2{
+  font-family:var(--serif);font-weight:700;
+  font-size:clamp(1.55rem,5.8vw,1.9rem);line-height:1.28;letter-spacing:0;
+  color:var(--accent);
+}
+.sec-sub{margin-top:6px;font-size:.95rem;line-height:1.55;color:var(--muted);text-wrap:pretty}
+
+/* ── 01 영상 쇼룸 ────────────────────────────────────── */
+.films{background:var(--green);color:var(--ivory-t);padding:42px 0 34px}
+.films .sec-no{color:var(--gold-lt)}
+.films .sec-head h2{color:var(--ivory-t)}
+.films .sec-sub{color:var(--mint)}
+
+.reels{
+  display:grid;gap:30px;
+  max-width:1060px;margin:0 auto;
+  padding:2px var(--pad) 0;
+}
+.reel{min-width:0;width:100%;max-width:340px;margin:0 auto}
+.reel-frame{
+  border-radius:8px;overflow:hidden;
+  border:1px solid rgba(224,190,126,.45);
+  background:#0E1B14;
+  box-shadow:0 16px 34px rgba(0,0,0,.3);
+}
+.reel video{
+  display:block;width:100%;height:auto;aspect-ratio:9/16;
+  background:#0E1B14;object-fit:cover;
+}
+.reel h3{
+  font-family:var(--serif);font-weight:600;font-size:1.12rem;line-height:1.35;
+  color:var(--ivory-t);margin-top:14px;
+}
+.reel p{margin-top:3px;font-size:.88rem;line-height:1.5;color:var(--mint)}
+.reel .reel-err{display:none;margin-top:6px;color:var(--gold-lt)}
+.reel.has-err .reel-err{display:block}
+.reel .reel-err a{color:var(--ivory-t);text-underline-offset:3px}
+
+.films-note{
+  max-width:var(--wrap);margin:26px auto 0;padding:0 var(--pad);
+  font-size:.86rem;line-height:1.55;color:var(--faint);
+  text-align:center;
+}
+
+/* ── 02 갤러리 ───────────────────────────────────────── */
+.gallery{padding:46px 0 40px}
+.shots{max-width:600px;margin:0 auto;display:grid;gap:28px}
+.shot{
+  display:block;width:100%;text-align:left;background:none;border:0;padding:0;
+  cursor:zoom-in;min-width:0;
+}
+.ph{
+  display:block;position:relative;overflow:hidden;border-radius:4px;
+  background:var(--bg-2);
+  box-shadow:0 1px 0 rgba(42,37,31,.06),0 10px 24px rgba(42,37,31,.08);
+}
+.ph img{
+  display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;
+  transition:transform .45s ease;
+}
+.shot.is-wide .ph img{aspect-ratio:1000/830}
+.shot:active .ph img{transform:scale(.988)}
+.cap{display:block;padding:12px 2px 0}
+.cap b{
+  display:block;font-family:var(--serif);font-weight:600;font-size:1.08rem;
+  line-height:1.4;color:var(--accent);
+}
+.cap small{
+  display:block;margin-top:3px;font-size:.875rem;line-height:1.5;color:var(--muted);
+}
+.gallery .note{
+  max-width:600px;margin:30px auto 0;padding:16px 2px 0;
+  border-top:1px solid var(--line);
+  font-size:.9rem;line-height:1.65;color:var(--muted);
+}
+
+/* ── 03 치유 선율 ────────────────────────────────────── */
+.music{background:var(--bg-2);padding:46px 0 44px}
+.groups{list-style:none;display:grid;gap:12px}
+.group{
+  background:var(--card);border:1px solid var(--line);border-radius:6px;
+  padding:18px 16px 12px;
+}
+.gno{
+  font-family:var(--lat);font-weight:500;font-size:1.05rem;line-height:1;
+  color:var(--gold-ink);letter-spacing:.06em;
+}
+.group h3{
+  font-family:var(--serif);font-weight:600;font-size:1.2rem;line-height:1.36;
+  color:var(--accent);margin-top:6px;
+}
+.gmeta{margin-top:4px;font-size:.865rem;line-height:1.55;color:var(--muted)}
+.glist{list-style:none;margin-top:12px}
+.glist li{
+  display:flex;align-items:baseline;justify-content:space-between;gap:14px;
+  padding:9px 0;border-top:1px solid var(--line);
+  font-size:.96rem;line-height:1.5;
+}
+.glist li:first-child{border-top:0;padding-top:4px}
+.glist .gt{min-width:0;color:var(--ink);font-weight:500}
+.glist .gd{
+  flex:0 0 auto;font-family:var(--lat);font-size:.84rem;letter-spacing:.03em;
+  color:var(--gold-ink);font-variant-numeric:tabular-nums;
+}
+.music-all{
+  margin-top:18px;padding:24px 18px 22px;text-align:center;
+  border:1px solid var(--gold);border-radius:6px;
+  background:var(--card);
+}
+.music-all p{font-size:.93rem;line-height:1.65;color:var(--muted)}
+.music-all p b{font-family:var(--serif);font-weight:600;color:var(--accent);display:block;font-size:1.04rem;margin-bottom:4px}
+.btn-gold{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  min-height:54px;margin-top:16px;padding:10px 18px;
+  background:var(--btn-bg);color:var(--btn-fg);text-decoration:none;
+  border-radius:3px;font-size:1rem;font-weight:700;line-height:1.4;
+  transition:transform .1s ease,opacity .15s ease;
+}
+.btn-gold svg{width:19px;height:19px;flex:0 0 19px}
+.btn-gold:active{transform:translateY(1px);opacity:.92}
+
+/* ── 04 연결 + 푸터 ──────────────────────────────────── */
+.links{
+  background:var(--deep);color:var(--ivory-t);
+  padding:46px 0 calc(30px + env(safe-area-inset-bottom));
+}
+.links .sec-no{color:var(--gold-lt)}
+.links .sec-head h2{color:var(--ivory-t)}
+.links .sec-sub{color:var(--mint)}
+.link-list{list-style:none;display:grid;gap:10px}
+.plate{
+  display:flex;align-items:center;gap:14px;
+  min-height:72px;padding:13px 14px 13px 16px;
+  border:1px solid rgba(224,190,126,.5);border-radius:4px;
+  background:rgba(224,190,126,.06);
+  text-decoration:none;color:var(--ivory-t);
+  transition:background .15s ease,transform .1s ease;
+}
+.plate:active{background:rgba(224,190,126,.17);transform:translateY(1px)}
+.plate .ic{flex:0 0 26px;width:26px;height:26px;color:var(--gold-lt);display:grid;place-items:center}
+.plate .ic svg{width:23px;height:23px;display:block}
+.plate .t{flex:1;min-width:0}
+.plate b{
+  display:block;font-family:var(--serif);font-weight:600;font-size:1.1rem;line-height:1.35;
+  color:var(--ivory-t);
+}
+.plate small{
+  display:block;margin-top:2px;font-size:.86rem;line-height:1.48;color:var(--mint);
+  overflow-wrap:anywhere;
+}
+.plate .chev{flex:0 0 auto;color:var(--gold-lt);display:grid;place-items:center}
+.plate .chev svg{width:18px;height:18px;display:block}
+
+.foot{
+  margin-top:36px;padding-top:22px;
+  border-top:1px solid rgba(224,190,126,.34);
+  font-size:.855rem;line-height:1.72;color:var(--mint);
+}
+.foot .fbrand{
+  font-family:var(--serif);font-weight:600;font-size:1.06rem;color:var(--ivory-t);
+  margin-bottom:6px;
+}
+.foot .fbrand span{font-family:var(--lat);font-weight:400;font-size:.86rem;color:var(--gold-lt);margin-left:6px;letter-spacing:.03em}
+.foot .copy{margin-top:10px;color:var(--faint)}
+.foot .home{
+  display:inline-flex;align-items:center;gap:6px;min-height:44px;
+  color:var(--gold-lt);text-decoration:none;font-size:.9rem;font-weight:600;
+  margin-top:2px;
+}
+.foot .home span{font-family:var(--sans)}
+.protection{
+  display:flex;align-items:center;gap:.5rem;width:fit-content;max-width:100%;
+  margin:14px 0 0;padding:.38rem .9rem;
+  border:1px solid rgba(224,190,126,.34);border-radius:999px;
+  background:rgba(224,190,126,.06);
+  font-size:.72rem;letter-spacing:.02em;line-height:1.5;color:var(--mint);
+}
+.protection .dot{flex:0 0 auto;width:4px;height:4px;border-radius:50%;background:var(--gold-lt)}
+@media (max-width:420px){.protection{font-size:.66rem;padding:.34rem .78rem}}
+
+/* ── 라이트박스 ──────────────────────────────────────── */
+.lb{
+  position:fixed;inset:0;z-index:100;
+  display:flex;flex-direction:column;
+  background:rgba(10,15,12,.99);color:var(--ivory-t);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  padding-top:env(safe-area-inset-top);
+  touch-action:pan-y;
+}
+.lb[hidden]{display:none}
+.lb-top{display:flex;align-items:center;justify-content:space-between;padding:6px 8px 0 20px}
+.lb-count{font-family:var(--lat);font-size:1rem;color:var(--gold-lt);letter-spacing:.08em}
+.lb-close{
+  width:48px;height:48px;border-radius:50%;cursor:pointer;
+  border:1px solid rgba(224,190,126,.45);background:transparent;color:var(--ivory-t);
+  display:grid;place-items:center;
+}
+.lb-close svg{width:20px;height:20px;display:block}
+.lb-close:active{background:rgba(224,190,126,.18)}
+.lb-stage{
+  flex:1;min-height:0;display:flex;align-items:center;justify-content:center;
+  padding:6px 12px;
+}
+.lb-stage img{
+  max-width:100%;max-height:100%;width:auto;height:auto;
+  object-fit:contain;border-radius:3px;
+  box-shadow:0 20px 50px rgba(0,0,0,.5);
+}
+.lb-bar{
+  display:flex;align-items:center;gap:8px;
+  padding:8px 10px calc(10px + env(safe-area-inset-bottom));
+}
+.lb-nav{
+  flex:0 0 48px;width:48px;height:48px;border-radius:50%;cursor:pointer;
+  border:1px solid rgba(224,190,126,.45);background:transparent;color:var(--ivory-t);
+  display:grid;place-items:center;
+}
+.lb-nav svg{width:20px;height:20px;display:block}
+.lb-nav:active{background:rgba(224,190,126,.18)}
+.lb-cap{flex:1;min-width:0;text-align:center;padding:0 2px}
+.lb-cap b{
+  display:block;font-family:var(--serif);font-weight:600;font-size:1.08rem;line-height:1.35;
+  color:var(--ivory-t);
+}
+.lb-cap small{
+  display:block;margin-top:2px;font-size:.86rem;line-height:1.45;color:var(--mint);
+}
+
+/* ── 넓은 화면 ───────────────────────────────────────── */
+@media (max-width:359px){
+  .top-in{padding-left:14px;padding-right:6px}
+  .mark{font-size:.9rem}
+  .top nav a{font-size:.85rem;padding:0 5px;min-width:40px}
+  .btn-line{padding:0 16px}
+}
+@media (min-width:720px){
+  :root{--pad:28px}
+  .hero-copy{padding-top:36px;padding-bottom:40px}
+  .hero-photo img{max-height:52vh}
+  .shots{max-width:620px}
+  .group{padding:22px 22px 16px}
+  .plate{padding:15px 18px 15px 20px}
+  .lb-stage img{max-height:78vh}
+  .lb-bar{gap:18px;padding-left:24px;padding-right:24px}
+  .lb-cap{text-align:left}
+}
+@media (min-width:780px){
+  .reels{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}
+  .reel{max-width:none}
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body oncontextmenu="return false">
+
+<header class="top" id="top">
+  <div class="top-in">
+    <a class="mark" href="#top" aria-label="황후편백 · 휘림 쇼룸 맨 위로">황후편백<i>·</i>휘림</a>
+    <nav aria-label="쇼룸 차례">
+      <a href="#films" data-nav="films">영상</a>
+      <a href="#gallery" data-nav="gallery">사진</a>
+      <a href="#music" data-nav="music">선율</a>
+      <a href="#links" data-nav="links">연결</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- 히어로 -->
+<section class="hero" id="hero" aria-labelledby="hero-h">
+  <figure class="hero-photo">
+    <img src="media/hero-plaque.webp" width="1000" height="750" decoding="async" draggable="false" alt="편백나무에 붙은 황후편백 골드 명패 — Designed by Dr. Whirim">
+  </figure>
+  <div class="wrap hero-copy">
+    <h1 id="hero-h">황후편백 · 휘림</h1>
+    <p class="poem">60년 국산 편백나무, 시간이 빚은 쉼</p>
+    <p class="lead">사진과 영상, 치유 선율로 둘러보는 휘림의 공식 쇼룸</p>
+    <div class="jump">
+      <a class="btn-line solid" href="#films">영상 쇼룸 보기</a>
+      <a class="btn-line" href="#gallery">사진 갤러리 보기</a>
+    </div>
+    <p class="creed"><span>국산 60년 편백<i>·</i>장인 수작업</span><span>1:1 맞춤 제작<i>·</i>공장직영</span></p>
+  </div>
+</section>
+
+<!-- 01 영상 쇼룸 -->
+<section class="films" id="films" aria-labelledby="films-h">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="sec-no" aria-hidden="true">01</p>
+      <div>
+        <h2 id="films-h">영상 쇼룸</h2>
+        <p class="sec-sub">황후편백 릴스 세 편 — 화면을 누르면 소리와 함께 바로 재생됩니다.</p>
+      </div>
+    </header>
+  </div>
+
+  <div class="reels" id="reels" aria-label="황후편백 릴스 영상 목록">
+    <article class="reel">
+      <div class="reel-frame">
+        <video controls playsinline preload="metadata" poster="media/poster-01.webp" width="720" height="1280" controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture disableremoteplayback draggable="false" oncontextmenu="return false" aria-label="편백 불단과 영가단 — 진주 명석면 사찰">
+          <source src="media/reel-01.mp4" type="video/mp4">
+          이 브라우저는 동영상 재생을 지원하지 않습니다.
+        </video>
+      </div>
+      <h3>편백 불단 · 영가단</h3>
+      <p>경남 진주 명석면 사찰 · 불단 3900×1500 · 15초</p>
+      <p class="reel-err">이 기기에서 영상이 열리지 않으면 <a href="https://www.youtube.com/@whirim_dr" target="_blank" rel="noopener">유튜브 @whirim_dr</a>에서 보실 수 있습니다.</p>
+    </article>
+    <article class="reel">
+      <div class="reel-frame">
+        <video controls playsinline preload="metadata" poster="media/poster-02.webp" width="720" height="1280" controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture disableremoteplayback draggable="false" oncontextmenu="return false" aria-label="서랍형 편백 평상침대 — 광주 첨단">
+          <source src="media/reel-02.mp4" type="video/mp4">
+          이 브라우저는 동영상 재생을 지원하지 않습니다.
+        </video>
+      </div>
+      <h3>서랍형 편백 평상침대</h3>
+      <p>광주 첨단 · 1100×2000×400 · 하부 서랍 2칸</p>
+      <p class="reel-err">이 기기에서 영상이 열리지 않으면 <a href="https://www.youtube.com/@whirim_dr" target="_blank" rel="noopener">유튜브 @whirim_dr</a>에서 보실 수 있습니다.</p>
+    </article>
+    <article class="reel">
+      <div class="reel-frame">
+        <video controls playsinline preload="metadata" poster="media/poster-03.webp" width="720" height="1280" controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture disableremoteplayback draggable="false" oncontextmenu="return false" aria-label="오네트 분리형 평상침대 — 순천 슈퍼싱글 2조">
+          <source src="media/reel-03.mp4" type="video/mp4">
+          이 브라우저는 동영상 재생을 지원하지 않습니다.
+        </video>
+      </div>
+      <h3>오네트 분리형 평상침대</h3>
+      <p>순천 · 슈퍼싱글 2조 · 1조 1100×2000×400</p>
+      <p class="reel-err">이 기기에서 영상이 열리지 않으면 <a href="https://www.youtube.com/@whirim_dr" target="_blank" rel="noopener">유튜브 @whirim_dr</a>에서 보실 수 있습니다.</p>
+    </article>
+  </div>
+
+  <p class="films-note">상담 062-412-8268 · 황후편백은 국산 60년 편백나무만으로 공장직영 제작합니다.</p>
+</section>
+
+<!-- 02 갤러리 -->
+<section class="gallery" id="gallery" aria-labelledby="gallery-h">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="sec-no" aria-hidden="true">02</p>
+      <div>
+        <h2 id="gallery-h">황후편백 갤러리</h2>
+        <p class="sec-sub">사진을 누르면 크게 볼 수 있습니다.</p>
+      </div>
+    </header>
+
+    <div class="shots" id="shots">
+      <button type="button" class="shot is-wide" data-title="편백 불단" data-sub="경남 진주 명석면 사찰 · 3900×1500×높이 1150mm · 계단식 좌대와 문짝 수납">
+        <span class="ph"><img src="media/g-01-buldan.webp" width="1000" height="830" decoding="async" draggable="false" alt="진주 명석면 사찰에 모신 60년 편백 원목 불단"></span>
+        <span class="cap"><b>편백 불단</b><small>경남 진주 명석면 사찰 · 3900×1500×높이 1150mm · 계단식 좌대와 문짝 수납</small></span>
+      </button>
+
+      <button type="button" class="shot is-wide" data-title="편백 영가단 · 탱화영가단" data-sub="같은 사찰 · 영가단 2100×400×높이 2100mm · 탱화영가단 2100×400×높이 600mm">
+        <span class="ph"><img src="media/g-02-yeonggadan.webp" width="1000" height="830" loading="lazy" decoding="async" draggable="false" alt="같은 사찰의 편백 영가단과 탱화영가단"></span>
+        <span class="cap"><b>편백 영가단 · 탱화영가단</b><small>같은 사찰 · 영가단 2100×400×높이 2100mm · 탱화영가단 2100×400×높이 600mm</small></span>
+      </button>
+
+      <button type="button" class="shot" data-title="온수침대" data-sub="국산 60년 편백 원목 · 온수를 순환하는 편백 침대">
+        <span class="ph"><img src="media/g-03-heatedbed.webp" width="1000" height="1000" loading="lazy" decoding="async" draggable="false" alt="황후편백 온수침대 — 편백 원목 평상형 침대와 앞쪽의 온수 패널 두 개"></span>
+        <span class="cap"><b>온수침대</b><small>국산 60년 편백 원목 · 온수를 순환하는 편백 침대</small></span>
+      </button>
+
+      <button type="button" class="shot" data-title="온열쇼파" data-sub="물결 등받이와 살 팔걸이 · 온열을 더한 편백 소파">
+        <span class="ph"><img src="media/g-04-sofa.webp" width="1000" height="1000" loading="lazy" decoding="async" draggable="false" alt="황후편백 온열쇼파 — 물결 모양 등받이와 살 팔걸이를 갖춘 편백 소파"></span>
+        <span class="cap"><b>온열쇼파</b><small>물결 등받이와 살 팔걸이 · 온열을 더한 편백 소파</small></span>
+      </button>
+
+      <button type="button" class="shot" data-title="평상형 퀸 침대" data-sub="넓은 평상 상판과 높은 헤드보드 · 맞춤 제작">
+        <span class="ph"><img src="media/g-05-queenbed.webp" width="1000" height="1000" loading="lazy" decoding="async" draggable="false" alt="황후편백 평상형 퀸 침대 — 높은 헤드보드가 있는 넓은 편백 평상"></span>
+        <span class="cap"><b>평상형 퀸 침대</b><small>넓은 평상 상판과 높은 헤드보드 · 맞춤 제작</small></span>
+      </button>
+
+      <button type="button" class="shot" data-title="편백옷장" data-sub="국산 60년 편백 통원목 · 세 기둥 문과 아래 서랍">
+        <span class="ph"><img src="media/g-06-closet.webp" width="1000" height="1000" loading="lazy" decoding="async" draggable="false" alt="황후편백 편백옷장 — 세 기둥 문과 아래 서랍이 있는 편백 옷장"></span>
+        <span class="cap"><b>편백옷장</b><small>국산 60년 편백 통원목 · 세 기둥 문과 아래 서랍</small></span>
+      </button>
+
+      <button type="button" class="shot" data-title="한지창살 편백협탁" data-sub="한지 창살 두 문과 두 칸 수납 · 손잡이와 검은 경첩">
+        <span class="ph"><img src="media/g-07-hyoptak.webp" width="1000" height="1000" loading="lazy" decoding="async" draggable="false" alt="한지창살 편백협탁 — 한지 창살 두 문과 두 칸 수납이 있는 협탁"></span>
+        <span class="cap"><b>한지창살 편백협탁</b><small>한지 창살 두 문과 두 칸 수납 · 손잡이와 검은 경첩</small></span>
+      </button>
+
+      <button type="button" class="shot" data-title="모던 3인 편백소파" data-sub="광주 진월동 현대 · 2000×630×400mm · 아치형 등받이와 살 팔걸이">
+        <span class="ph"><img src="media/g-08-jinwol.webp" width="1000" height="1000" loading="lazy" decoding="async" draggable="false" alt="황후편백 모던 3인 편백소파 — 아치형 등받이와 살 팔걸이를 갖춘 소파"></span>
+        <span class="cap"><b>모던 3인 편백소파</b><small>광주 진월동 현대 · 2000×630×400mm · 아치형 등받이와 살 팔걸이</small></span>
+      </button>
+    </div>
+
+    <p class="note">모든 가구는 주문 후 장인이 한 대씩 손으로 맞춤 제작합니다. 가격과 옵션은 네이버 스마트스토어와 전화 상담(062-412-8268)으로 안내드립니다.</p>
+  </div>
+</section>
+
+<!-- 03 치유 선율 -->
+<section class="music" id="music" aria-labelledby="music-h">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="sec-no" aria-hidden="true">03</p>
+      <div>
+        <h2 id="music-h">마음을 담은 치유 선율</h2>
+        <p class="sec-sub">열 곡의 전집을 프로그램 노트처럼 소개합니다. 전곡은 휘림 감상실에서 들으실 수 있습니다.</p>
+      </div>
+    </header>
+
+    <ol class="groups">
+      <li class="group">
+        <p class="gno" aria-hidden="true">Ⅰ</p>
+        <h3>빛 · 바람 · 물 — 세 곡</h3>
+        <p class="gmeta">《暉林》에 실린 세 곡 · 편백 숲과 옹달샘, 해금과 물결의 소리</p>
+        <ul class="glist">
+          <li><span class="gt">빛이 수풀에 내려앉는 소리</span><span class="gd">2:57</span></li>
+          <li><span class="gt">바람이 머무는 줄</span><span class="gd">3:00</span></li>
+          <li><span class="gt">마음이 물과 같이</span><span class="gd">2:58</span></li>
+        </ul>
+      </li>
+      <li class="group">
+        <p class="gno" aria-hidden="true">Ⅱ</p>
+        <h3>사계 금빛 연주 — 네 곡</h3>
+        <p class="gmeta">봄 · 여름 · 가을 · 겨울 — 가야금과 하프, 첼로와 대금, 피아노와 오케스트라</p>
+        <ul class="glist">
+          <li><span class="gt">봄 · 금빛 개화</span><span class="gd">3:10</span></li>
+          <li><span class="gt">여름 · 빛나는 소나기</span><span class="gd">3:08</span></li>
+          <li><span class="gt">가을 · 황금빛 산길</span><span class="gd">3:06</span></li>
+          <li><span class="gt">겨울 · 눈 위의 금빛</span><span class="gd">3:10</span></li>
+        </ul>
+      </li>
+      <li class="group">
+        <p class="gno" aria-hidden="true">Ⅲ</p>
+        <h3>마음을 담은 세 곡</h3>
+        <p class="gmeta">사랑 · 감사 · 그리움 — 펠트 피아노와 첼로, 콘서트 하프</p>
+        <ul class="glist">
+          <li><span class="gt">사랑하는 엄마를 위한 노래</span><span class="gd">2:59</span></li>
+          <li><span class="gt">멀리서 찾아와 주신 분들께</span><span class="gd">3:00</span></li>
+          <li><span class="gt">하늘나라로 간 친구에게</span><span class="gd">2:59</span></li>
+        </ul>
+      </li>
+    </ol>
+
+    <div class="music-all">
+      <p><b>《暉林》 열 곡 전집 · 총 30분 27초</b>빛·바람·물 세 곡, 사계 금빛 연주 네 곡, 마음을 담은 세 곡 — 열 곡 전곡은 휘림 공식 홈페이지 감상실에서 들으실 수 있습니다.</p>
+      <a class="btn-gold" href="https://whirim.com/music/">
+        <span>감상실에서 열 곡 전곡 듣기</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 04 연결 + 푸터 -->
+<section class="links" id="links" aria-labelledby="links-h">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="sec-no" aria-hidden="true">04</p>
+      <div>
+        <h2 id="links-h">휘림과 이어지기</h2>
+        <p class="sec-sub">궁금한 점은 전화 상담이나 스마트스토어에서 가장 빠르게 안내드립니다.</p>
+      </div>
+    </header>
+
+    <ul class="link-list">
+      <li>
+        <a class="plate" href="tel:062-412-8268">
+          <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.4 3.5h3.1l1.5 3.9-2 1.3a12.2 12.2 0 0 0 6.3 6.3l1.3-2 3.9 1.5v3.1a2 2 0 0 1-2.2 2A16.6 16.6 0 0 1 4.4 5.7a2 2 0 0 1 2-2.2z"/></svg></span>
+          <span class="t"><b>전화 상담</b><small>062-412-8268 · 침대·가구·불단 맞춤 상담</small></span>
+          <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></span>
+        </a>
+      </li>
+      <li>
+        <a class="plate" href="https://smartstore.naver.com/whirimdr" target="_blank" rel="noopener">
+          <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.6 8.5h14.8l-1 11.5H5.6z"/><path d="M8.6 8.5a3.4 3.4 0 0 1 6.8 0"/></svg></span>
+          <span class="t"><b>네이버 스마트스토어</b><small>‘알림받기’를 누르면 새 상품·시공 소식을 편하게 받아보실 수 있어요</small></span>
+          <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></span>
+        </a>
+      </li>
+      <li>
+        <a class="plate" href="https://www.coupang.com/np/search?q=%ED%99%A9%ED%9B%84%ED%8E%B8%EB%B0%B1" target="_blank" rel="noopener">
+          <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 6.5h17l-1.6 11.2H5.1z"/><path d="M8 6.5c0-2.2 1.8-4 4-4s4 1.8 4 4"/></svg></span>
+          <span class="t"><b>쿠팡</b><small>‘황후편백’ 검색 · 편백가구 12종 판매 중</small></span>
+          <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></span>
+        </a>
+      </li>
+      <li>
+        <a class="plate" href="https://whirim.com/">
+          <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.8 5.4 3.8 8.5s-1.3 5.9-3.8 8.5c-2.5-2.6-3.8-5.4-3.8-8.5S9.5 6.1 12 3.5z"/></svg></span>
+          <span class="t"><b>공식 홈페이지</b><small>whirim.com · 세 브랜드와 치유 선율 감상실</small></span>
+          <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></span>
+        </a>
+      </li>
+      <li>
+        <a class="plate" href="https://www.youtube.com/@whirim_dr" target="_blank" rel="noopener">
+          <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="3.4"/><path d="M10.2 9.2l4.6 2.8-4.6 2.8z" fill="currentColor" stroke="none"/></svg></span>
+          <span class="t"><b>유튜브</b><small>@whirim_dr · 황후편백 릴스와 쇼츠</small></span>
+          <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></span>
+        </a>
+      </li>
+      <li>
+        <a class="plate" href="https://blog.naver.com/0325jisoo" target="_blank" rel="noopener">
+          <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4.2-1 10.4-10.4a2.2 2.2 0 0 0-3.1-3.1L5 15.8z"/><path d="M13.8 6.8l3.4 3.4"/></svg></span>
+          <span class="t"><b>네이버 블로그</b><small>blog.naver.com/0325jisoo · 송지수힐링하우스</small></span>
+          <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></span>
+        </a>
+      </li>
+    </ul>
+
+    <footer class="foot">
+      <p class="fbrand">황후편백 · 휘림 <span>WHIRIM Dr.</span></p>
+      <p>국산 60년 편백나무 · 공장직영 장인 수작업</p>
+      <p>1:1 맞춤 제작 · 침대·가구·불단 주문제작</p>
+      <p>휘림 · 사업자등록번호 837-08-03050 · 대표 송지수</p>
+      <p>전남광주통합특별시 동구 의재로109번길 50, 레브리티 타운하우스 무등산 자락 · 1:1 예약제 방문</p>
+      <p>전화 상담 062-412-8268</p>
+      <p class="protection" role="note"><span class="dot" aria-hidden="true"></span>© 휘림(暉林) · 무단 복제 및 배포·외부 퍼가기를 금합니다.</p>
+      <p><a class="home" href="https://whirim.com/"><span aria-hidden="true">←</span>&nbsp;<span>휘림 홈페이지로</span></a></p>
+      <p class="copy">© 2026 송지수힐링하우스 · 황후편백 · 휘림. 사진과 영상은 실제 제작 현장과 제품을 담았습니다.</p>
+    </footer>
+  </div>
+</section>
+
+</main>
+
+<!-- 사진 크게 보기 -->
+<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="사진 크게 보기" hidden>
+  <div class="lb-top">
+    <span class="lb-count" id="lbCount">1 / 8</span>
+    <button type="button" class="lb-close" id="lbClose" aria-label="닫기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div class="lb-stage" id="lbStage">
+    <img id="lbImg" src="media/g-01-buldan.webp" alt="" draggable="false">
+  </div>
+  <div class="lb-bar">
+    <button type="button" class="lb-nav" id="lbPrev" aria-label="이전 사진">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>
+    </button>
+    <div class="lb-cap">
+      <b id="lbTitle">편백 불단</b>
+      <small id="lbSub"></small>
+    </div>
+    <button type="button" class="lb-nav" id="lbNext" aria-label="다음 사진">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg>
+    </button>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* 1. 한 번에 하나만 재생 — 영상이 겹치지 않게 */
+  var videos = Array.prototype.slice.call(document.querySelectorAll('video'));
+  videos.forEach(function(v){
+    v.addEventListener('error', function(){
+      var r = v.closest('.reel'); if(r) r.classList.add('has-err');
+    }, true);
+    var srcs = v.querySelectorAll('source');
+    Array.prototype.forEach.call(srcs, function(s){
+      s.addEventListener('error', function(){
+        var r = v.closest('.reel'); if(r) r.classList.add('has-err');
+      });
+    });
+  });
+  videos.forEach(function(m){
+    m.addEventListener('play', function(){
+      videos.forEach(function(o){ if(o !== m && !o.paused){ try{ o.pause(); }catch(e){} } });
+    });
+  });
+
+  /* 2. 갤러리 라이트박스 */
+  var shots = Array.prototype.slice.call(document.querySelectorAll('.shot'));
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lbImg');
+  var lbTitle = document.getElementById('lbTitle');
+  var lbSub = document.getElementById('lbSub');
+  var lbCount = document.getElementById('lbCount');
+  var lbClose = document.getElementById('lbClose');
+  var lbPrev = document.getElementById('lbPrev');
+  var lbNext = document.getElementById('lbNext');
+  var lbStage = document.getElementById('lbStage');
+  var li = 0, lastFocus = null;
+
+  function render(){
+    var s = shots[li];
+    var im = s.querySelector('img');
+    lbImg.src = im.getAttribute('src');
+    lbImg.alt = im.getAttribute('alt') || '';
+    lbTitle.textContent = s.getAttribute('data-title') || '';
+    lbSub.textContent = s.getAttribute('data-sub') || '';
+    lbCount.textContent = (li + 1) + ' / ' + shots.length;
+  }
+  function openLb(i){
+    li = i;
+    lastFocus = document.activeElement;
+    render();
+    lb.hidden = false;
+    document.body.classList.add('noscroll');
+    try{ lbClose.focus({preventScroll: true}); }catch(e){ lbClose.focus(); }
+  }
+  function closeLb(){
+    lb.hidden = true;
+    document.body.classList.remove('noscroll');
+    if(lastFocus && lastFocus.focus){ try{ lastFocus.focus({preventScroll: true}); }catch(e){} }
+  }
+  function stepLb(d){
+    li = (li + d + shots.length) % shots.length;
+    render();
+  }
+  shots.forEach(function(s, i){ s.addEventListener('click', function(){ openLb(i); }); });
+  lbClose.addEventListener('click', closeLb);
+  lbPrev.addEventListener('click', function(){ stepLb(-1); });
+  lbNext.addEventListener('click', function(){ stepLb(1); });
+  lb.addEventListener('click', function(e){
+    if(e.target === lb || e.target === lbStage){ closeLb(); }
+  });
+  document.addEventListener('keydown', function(e){
+    if(lb.hidden) return;
+    if(e.key === 'Escape'){ closeLb(); }
+    else if(e.key === 'ArrowLeft'){ stepLb(-1); }
+    else if(e.key === 'ArrowRight'){ stepLb(1); }
+  });
+  var tx = 0, ty = 0;
+  lb.addEventListener('touchstart', function(e){
+    var t = e.touches[0]; tx = t.clientX; ty = t.clientY;
+  }, {passive: true});
+  lb.addEventListener('touchend', function(e){
+    if(lb.hidden) return;
+    var t = e.changedTouches[0];
+    var dx = t.clientX - tx, dy = t.clientY - ty;
+    if(Math.abs(dx) > 46 && Math.abs(dx) > Math.abs(dy) * 1.4){
+      stepLb(dx < 0 ? 1 : -1);
+    }
+  }, {passive: true});
+
+  /* 3. 차례 표시 — 지금 보고 있는 섹션 */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.top nav a[data-nav]'));
+  var secs = navLinks.map(function(a){ return document.getElementById(a.getAttribute('data-nav')); });
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          var id = en.target.id;
+          navLinks.forEach(function(a){ a.classList.toggle('on', id !== 'hero' && a.getAttribute('data-nav') === id); });
+        }
+      });
+    }, {rootMargin: '-42% 0px -52% 0px', threshold: 0});
+    var heroSec = document.getElementById('hero');
+    if(heroSec) io.observe(heroSec);
+    secs.forEach(function(s){ if(s) io.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>
