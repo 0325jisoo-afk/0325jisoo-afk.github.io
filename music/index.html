@@ -2,11 +2,61 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<!-- 외부 퍼가기(iframe)·저장·복사 방지 — head 최상단에서 먼저 실행 -->
+<script>
+(function(){
+  var root = document.documentElement;
+  /* 1) iframe 등에 퍼가기(임베드)되면 내용을 숨기고 최상위 창을 원래 주소로 돌립니다. */
+  function frameGuard(){
+    var framed = false;
+    try { framed = (window.top !== window.self); } catch(err){ framed = true; }
+    if(framed){
+      try { root.style.display = 'none'; } catch(err){}
+      try { window.top.location = window.self.location.href; }
+      catch(err){ try { window.top.location.replace(window.self.location.href); } catch(err2){} }
+    }
+  }
+  frameGuard();
+  window.addEventListener('DOMContentLoaded', frameGuard);
+  setInterval(frameGuard, 800);
+  /* 2) 오른쪽 메뉴·끌어가기·선택·복사·저장 단축키 차단 (버튼·스크롤·재생 슬라이더는 그대로 동작) */
+  document.addEventListener('contextmenu', function(e){ e.preventDefault(); }, true);
+  document.addEventListener('dragstart', function(e){ e.preventDefault(); }, true);
+  document.addEventListener('selectstart', function(e){
+    var t = e.target;
+    if(t && t.closest && t.closest('input,textarea,select,[contenteditable]')) return;
+    e.preventDefault();
+  }, true);
+  document.addEventListener('copy', function(e){ e.preventDefault(); }, true);
+  document.addEventListener('cut', function(e){ e.preventDefault(); }, true);
+  document.addEventListener('keydown', function(e){
+    var k = (e.key || '').toLowerCase();
+    if(e.key === 'F12'){ e.preventDefault(); e.stopPropagation(); return; }
+    if(e.ctrlKey || e.metaKey){
+      if(!e.altKey && (k === 's' || k === 'u')){ e.preventDefault(); e.stopPropagation(); return; }
+      if(e.shiftKey && (k === 'i' || k === 'j' || k === 'c')){ e.preventDefault(); e.stopPropagation(); return; }
+    }
+  }, true);
+  /* 3) 모든 이미지·미디어에 저장 방지 속성을 한 번 더 강제 */
+  document.addEventListener('DOMContentLoaded', function(){
+    var imgs = document.querySelectorAll('img');
+    for(var i = 0; i < imgs.length; i++){ imgs[i].setAttribute('draggable', 'false'); }
+    var medias = document.querySelectorAll('audio,video');
+    for(var j = 0; j < medias.length; j++){
+      medias[j].setAttribute('controlslist', 'nodownload noplaybackrate noremoteplayback');
+      medias[j].setAttribute('disablepictureinpicture', '');
+      medias[j].setAttribute('disableremoteplayback', '');
+      medias[j].setAttribute('draggable', 'false');
+    }
+  });
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FAF8F3">
 <title>暉林 치유 선율 감상실 — 열 곡 전집 · 빛·바람·물 세 곡 · 사계 금빛 연주 4곡 · 마음을 담은 세 곡 | 휘림</title>
 <meta name="description" content="《暉林, 빛이 수풀에 내려앉다》 독자를 위한 쉼의 음악. 〈빛이 수풀에 내려앉는 소리〉〈바람이 머무는 줄〉〈마음이 물과 같이〉 세 곡과, 봄·여름·가을·겨울을 담은 《暉林》 사계 금빛 연주 네 곡, 그리고 마음을 담은 세 곡 〈사랑하는 엄마를 위한 노래〉〈멀리서 찾아와 주신 분들께〉〈하늘나라로 간 친구에게〉까지 열 곡의 전곡 — 모두 순수 창작 치유 연주곡입니다.">
 <meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="robots" content="noai, noimageai">
 <link rel="canonical" href="https://whirim.com/music/">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="/img/favicon.png">
@@ -79,7 +129,7 @@ body{
   overflow-x:hidden;
   touch-action:manipulation;
 }
-img{display:block;max-width:100%}
+img{display:block;max-width:100%;-webkit-user-drag:none;user-drag:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit}
 ::selection{background:rgba(183,154,99,.26)}
@@ -485,6 +535,11 @@ audio{
   color:var(--forest-70);
 }
 
+/* ---------- 권리 안내 (무단 복제·배포·외부 퍼가기 금지) ---------- */
+.protection{display:flex;align-items:center;justify-content:center;gap:.5rem;width:fit-content;max-width:100%;margin:clamp(1.1rem,3.4vw,1.5rem) auto 0;padding:.4rem 1rem;border:1px solid var(--hair);border-radius:999px;background:rgba(255,254,250,.62);font-family:var(--sans);font-weight:400;font-size:.66rem;letter-spacing:.05em;line-height:1.6;color:var(--forest-50);text-align:center;word-break:keep-all}
+.protection .dot{flex:0 0 auto;width:4px;height:4px;border-radius:50%;background:var(--gold)}
+@media(max-width:420px){.protection{font-size:.62rem;padding:.38rem .85rem}}
+
 /* ---------- footer ---------- */
 .foot{
   margin-top:clamp(2.2rem,6vw,3.2rem);
@@ -543,7 +598,7 @@ audio{
 }
 </style>
 </head>
-<body>
+<body oncontextmenu="return false">
 <div class="aura" aria-hidden="true"></div>
 
 <header class="top wrap-wide">
@@ -567,6 +622,7 @@ audio{
     </svg>
 
     <p class="poem">책장을 넘기며 천천히 숨을 고르는 시간.<br>숲의 빛과 해금의 바람, 잔잔한 물결 위에 마음을 내려놓는<br>열 곡의 순수 창작 치유 연주곡입니다.</p>
+    <p class="protection" role="note"><span class="dot" aria-hidden="true"></span>© 휘림(暉林) · 무단 복제 및 배포·외부 퍼가기를 금합니다.</p>
   </section>
 
   <section class="gallery" aria-label="치유 선율 세 곡 감상">
@@ -603,8 +659,8 @@ audio{
         <p class="p-meta">순수 창작 치유 연주곡 <span aria-hidden="true">·</span> 2분 57초</p>
 
         <div class="audio-slot">
-          <audio id="audio-1" controls preload="metadata" src="whirim-healing-melody.mp3">
-            이 브라우저는 오디오 재생을 지원하지 않습니다. <a href="whirim-healing-melody.mp3">음원 파일 열기</a>
+          <audio id="audio-1" controls preload="none" src="whirim-healing-melody.mp3" controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture disableremoteplayback draggable="false" oncontextmenu="return false">
+            이 브라우저는 오디오 재생을 지원하지 않습니다.
           </audio>
         </div>
       </div>
@@ -638,8 +694,8 @@ audio{
         <p class="p-meta">순수 창작 치유 연주곡 <span aria-hidden="true">·</span> 3분 00초</p>
 
         <div class="audio-slot">
-          <audio id="audio-2" controls preload="metadata" src="whirim-haegeum-melody.mp3">
-            이 브라우저는 오디오 재생을 지원하지 않습니다. <a href="whirim-haegeum-melody.mp3">음원 파일 열기</a>
+          <audio id="audio-2" controls preload="none" src="whirim-haegeum-melody.mp3" controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture disableremoteplayback draggable="false" oncontextmenu="return false">
+            이 브라우저는 오디오 재생을 지원하지 않습니다.
           </audio>
         </div>
       </div>
@@ -678,8 +734,8 @@ audio{
         <p class="p-meta">순수 창작 치유 연주곡 <span aria-hidden="true">·</span> 2분 58초</p>
 
         <div class="audio-slot">
-          <audio id="audio-3" controls preload="metadata" src="whirim-like-water.mp3">
-            이 브라우저는 오디오 재생을 지원하지 않습니다. <a href="whirim-like-water.mp3">음원 파일 열기</a>
+          <audio id="audio-3" controls preload="none" src="whirim-like-water.mp3" controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture disableremoteplayback draggable="false" oncontextmenu="return false">
+            이 브라우저는 오디오 재생을 지원하지 않습니다.
           </audio>
         </div>
       </div>
@@ -715,7 +771,7 @@ audio{
             <input class="ply-range" type="range" min="0" max="189.6" step="0.1" value="0" aria-label="봄 · 금빛 개화 재생 위치">
             <div class="ply-foot"><span class="ply-cur">0:00</span><span class="ply-dur">3:09</span></div>
           </div>
-          <audio class="ply-audio" preload="metadata" src="four-seasons-v3/01-spring-v3-gold-gayageum-harp.mp3" controlslist="nodownload noplaybackrate" disablepictureinpicture draggable="false" oncontextmenu="return false"></audio>
+          <audio class="ply-audio" preload="none" src="four-seasons-v3/01-spring-v3-gold-gayageum-harp.mp3" controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture disableremoteplayback draggable="false" oncontextmenu="return false"></audio>
         </div>
       </article>
 
@@ -736,7 +792,7 @@ audio{
             <input class="ply-range" type="range" min="0" max="188.5" step="0.1" value="0" aria-label="여름 · 빛나는 소나기 재생 위치">
             <div class="ply-foot"><span class="ply-cur">0:00</span><span class="ply-dur">3:08</span></div>
           </div>
-          <audio class="ply-audio" preload="metadata" src="four-seasons-v3/02-summer-v3-gold-cello-violin-rain.mp3" controlslist="nodownload noplaybackrate" disablepictureinpicture draggable="false" oncontextmenu="return false"></audio>
+          <audio class="ply-audio" preload="none" src="four-seasons-v3/02-summer-v3-gold-cello-violin-rain.mp3" controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture disableremoteplayback draggable="false" oncontextmenu="return false"></audio>
         </div>
       </article>
 
@@ -757,7 +813,7 @@ audio{
             <input class="ply-range" type="range" min="0" max="185.6" step="0.1" value="0" aria-label="가을 · 황금빛 산길 재생 위치">
             <div class="ply-foot"><span class="ply-cur">0:00</span><span class="ply-dur">3:05</span></div>
           </div>
-          <audio class="ply-audio" preload="metadata" src="four-seasons-v3/03-autumn-v3-gold-daegeum-guitar-strings.mp3" controlslist="nodownload noplaybackrate" disablepictureinpicture draggable="false" oncontextmenu="return false"></audio>
+          <audio class="ply-audio" preload="none" src="four-seasons-v3/03-autumn-v3-gold-daegeum-guitar-strings.mp3" controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture disableremoteplayback draggable="false" oncontextmenu="return false"></audio>
         </div>
       </article>
 
@@ -778,7 +834,7 @@ audio{
             <input class="ply-range" type="range" min="0" max="189.9" step="0.1" value="0" aria-label="겨울 · 눈 위의 금빛 재생 위치">
             <div class="ply-foot"><span class="ply-cur">0:00</span><span class="ply-dur">3:09</span></div>
           </div>
-          <audio class="ply-audio" preload="metadata" src="four-seasons-v3/04-winter-v3-gold-piano-orchestra.mp3" controlslist="nodownload noplaybackrate" disablepictureinpicture draggable="false" oncontextmenu="return false"></audio>
+          <audio class="ply-audio" preload="none" src="four-seasons-v3/04-winter-v3-gold-piano-orchestra.mp3" controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture disableremoteplayback draggable="false" oncontextmenu="return false"></audio>
         </div>
       </article>
 
@@ -814,7 +870,7 @@ audio{
             <input class="ply-range" type="range" min="0" max="179.0" step="0.1" value="0" aria-label="사랑하는 엄마를 위한 노래 재생 위치">
             <div class="ply-foot"><span class="ply-cur">0:00</span><span class="ply-dur">2:59</span></div>
           </div>
-          <audio class="ply-audio" preload="metadata" src="love-suite-v5/01-mothers-love-v5-deep-warm-embrace.mp3" controlslist="nodownload noplaybackrate" disablepictureinpicture draggable="false" oncontextmenu="return false"></audio>
+          <audio class="ply-audio" preload="none" src="love-suite-v5/01-mothers-love-v5-deep-warm-embrace.mp3" controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture disableremoteplayback draggable="false" oncontextmenu="return false"></audio>
         </div>
       </article>
 
@@ -835,7 +891,7 @@ audio{
             <input class="ply-range" type="range" min="0" max="180.3" step="0.1" value="0" aria-label="멀리서 찾아와 주신 분들께 재생 위치">
             <div class="ply-foot"><span class="ply-cur">0:00</span><span class="ply-dur">3:00</span></div>
           </div>
-          <audio class="ply-audio" preload="metadata" src="love-suite-v5/02-for-the-one-i-love-v5-deep-romantic-serenade.mp3" controlslist="nodownload noplaybackrate" disablepictureinpicture draggable="false" oncontextmenu="return false"></audio>
+          <audio class="ply-audio" preload="none" src="love-suite-v5/02-for-the-one-i-love-v5-deep-romantic-serenade.mp3" controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture disableremoteplayback draggable="false" oncontextmenu="return false"></audio>
         </div>
       </article>
 
@@ -856,7 +912,7 @@ audio{
             <input class="ply-range" type="range" min="0" max="178.7" step="0.1" value="0" aria-label="하늘나라로 간 친구에게 재생 위치">
             <div class="ply-foot"><span class="ply-cur">0:00</span><span class="ply-dur">2:59</span></div>
           </div>
-          <audio class="ply-audio" preload="metadata" src="love-suite-v5/03-for-a-friend-in-heaven-v5-deep-tender-sorrow.mp3" controlslist="nodownload noplaybackrate" disablepictureinpicture draggable="false" oncontextmenu="return false"></audio>
+          <audio class="ply-audio" preload="none" src="love-suite-v5/03-for-a-friend-in-heaven-v5-deep-tender-sorrow.mp3" controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture disableremoteplayback draggable="false" oncontextmenu="return false"></audio>
         </div>
       </article>
 
@@ -974,7 +1030,7 @@ audio{
     var labelPlay = btn.getAttribute('aria-label');
     var labelPause = labelPlay.replace('재생', '일시정지');
     function paint(){
-      var d = (isFinite(audio.duration) && audio.duration > 0) ? audio.duration : 45;
+      var d = (isFinite(audio.duration) && audio.duration > 0) ? audio.duration : (parseFloat(range.max) || 45);
       range.max = d;
       var v = audio.currentTime || 0;
       if(document.activeElement !== range) range.value = v;
@@ -1004,8 +1060,9 @@ audio{
       paint();
     });
     range.addEventListener('change', paint);
-    audio.setAttribute('controlslist', 'nodownload noplaybackrate');
+    audio.setAttribute('controlslist', 'nodownload noplaybackrate noremoteplayback');
     audio.setAttribute('disablepictureinpicture', '');
+    audio.setAttribute('disableremoteplayback', '');
     paint();
   });
 })();
