@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<!-- 외부 퍼가기(iframe)·저장·복사 방지 — head 최상단에서 먼저 실행 -->
+<script>
+(function(){
+  var root = document.documentElement;
+  /* 1) iframe 등에 퍼가기(임베드)되면 내용을 숨기고 최상위 창을 원래 주소로 돌립니다. */
+  function frameGuard(){
+    var framed = false;
+    try { framed = (window.top !== window.self); } catch(err){ framed = true; }
+    if(framed){
+      try { root.style.display = 'none'; } catch(err){}
+      try { window.top.location = window.self.location.href; }
+      catch(err){ try { window.top.location.replace(window.self.location.href); } catch(err2){} }
+    }
+  }
+  frameGuard();
+  window.addEventListener('DOMContentLoaded', frameGuard);
+  setInterval(frameGuard, 800);
+  /* 2) 오른쪽 메뉴·끌어가기·선택·복사·저장 단축키 차단 (버튼·스크롤·재생 슬라이더는 그대로 동작) */
+  document.addEventListener('contextmenu', function(e){ e.preventDefault(); }, true);
+  document.addEventListener('dragstart', function(e){ e.preventDefault(); }, true);
+  document.addEventListener('selectstart', function(e){
+    var t = e.target;
+    if(t && t.closest && t.closest('input,textarea,select,[contenteditable]')) return;
+    e.preventDefault();
+  }, true);
+  document.addEventListener('copy', function(e){ e.preventDefault(); }, true);
+  document.addEventListener('cut', function(e){ e.preventDefault(); }, true);
+  document.addEventListener('keydown', function(e){
+    var k = (e.key || '').toLowerCase();
+    if(e.key === 'F12'){ e.preventDefault(); e.stopPropagation(); return; }
+    if(e.ctrlKey || e.metaKey){
+      if(!e.altKey && (k === 's' || k === 'u')){ e.preventDefault(); e.stopPropagation(); return; }
+      if(e.shiftKey && (k === 'i' || k === 'j' || k === 'c')){ e.preventDefault(); e.stopPropagation(); return; }
+    }
+  }, true);
+  /* 3) 모든 이미지·미디어에 저장 방지 속성을 한 번 더 강제 */
+  document.addEventListener('DOMContentLoaded', function(){
+    var imgs = document.querySelectorAll('img');
+    for(var i = 0; i < imgs.length; i++){ imgs[i].setAttribute('draggable', 'false'); }
+    var medias = document.querySelectorAll('audio,video');
+    for(var j = 0; j < medias.length; j++){
+      medias[j].setAttribute('controlslist', 'nodownload noplaybackrate noremoteplayback');
+      medias[j].setAttribute('disablepictureinpicture', '');
+      medias[j].setAttribute('disableremoteplayback', '');
+      medias[j].setAttribute('draggable', 'false');
+    }
+  });
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAF8F3">
+<title>2027 새해 인사 — 휘림(暉林) 송지수</title>
+<meta name="description" content="2026년 한 해 정말 애쓰셨습니다. 새해에는 늘 건강하시고, 바라시는 모든 일이 따뜻하게 이루어지시길 바랍니다. — 휘림(暉林) 송지수 드림">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="robots" content="noai, noimageai">
+<link rel="canonical" href="https://whirim.com/greeting/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="/img/favicon.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@300;400;500&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&display=swap">
+<link rel="preload" as="image" href="../music/haegeum-portrait.jpg">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="휘림 Whirim">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://whirim.com/greeting/">
+<meta property="og:title" content="2027 새해 인사 — 휘림(暉林) 송지수">
+<meta property="og:description" content="2026년 한 해 정말 애쓰셨습니다. 새해에는 늘 건강하시고, 바라시는 모든 일이 따뜻하게 이루어지시길 바랍니다. — 휘림(暉林) 송지수 드림">
+<meta property="og:image" content="https://whirim.com/greeting/og-greeting.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="해금을 든 송지수 — 2027 새해 인사, 휘림(暉林)">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2027 새해 인사 — 휘림(暉林) 송지수">
+<meta name="twitter:description" content="2026년 한 해 정말 애쓰셨습니다. 새해에는 늘 건강하시고, 바라시는 모든 일이 따뜻하게 이루어지시길 바랍니다.">
+<meta name="twitter:image" content="https://whirim.com/greeting/og-greeting.jpg">
+
+<style>
+:root{
+  --ivory:#FAF8F3;
+  --paper:#FBF9F4;
+  --forest:#1E352A;
+  --forest-80:rgba(30,53,42,.84);
+  --forest-70:rgba(30,53,42,.70);
+  --forest-50:rgba(30,53,42,.52);
+  --gold:#B79A63;
+  --gold-deep:#8E7546;
+  --gold-line:rgba(183,154,99,.46);
+  --hair:rgba(30,53,42,.11);
+  --serif:'Hahmlet',serif;
+  --latin:'Bodoni Moda',serif;
+  --sans:'Pretendard Variable','Pretendard',system-ui,-apple-system,'Apple SD Gothic Neo',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;color-scheme:light;max-width:100%;overflow-x:clip}
+body{
+  margin:0;
+  min-height:100vh;
+  min-height:100dvh;
+  background:var(--ivory);
+  color:var(--forest);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.8;
+  letter-spacing:-.01em;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+}
+img{display:block;max-width:100%;-webkit-user-drag:none;user-drag:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+
+.stage{
+  min-height:100vh;
+  min-height:100dvh;
+  display:grid;
+  place-items:center;
+  background-color:var(--ivory);
+}
+.card{
+  position:relative;
+  width:100%;
+  min-height:100vh;
+  min-height:100dvh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:space-between;
+  gap:0;
+  padding:calc(30px + env(safe-area-inset-top)) 30px calc(28px + env(safe-area-inset-bottom));
+  background-color:var(--paper);
+  background-image:
+    radial-gradient(120% 70% at 50% -8%,rgba(255,255,255,.9),rgba(255,255,255,0) 62%),
+    radial-gradient(110% 60% at 50% 112%,rgba(197,170,120,.18),rgba(197,170,120,0) 66%),
+    repeating-linear-gradient(0deg,rgba(30,53,42,.016) 0 1px,transparent 1px 4px),
+    repeating-linear-gradient(90deg,rgba(30,53,42,.012) 0 1px,transparent 1px 4px);
+  overflow:hidden;
+}
+/* 은은한 골드 헤어라인 액자 */
+.card::before{
+  content:"";
+  position:absolute;
+  inset:11px;
+  border:1px solid rgba(183,154,99,.36);
+  border-radius:3px;
+  pointer-events:none;
+}
+.card > *{position:relative;z-index:1}
+
+/* ── 상단: 2027 새해 인사 ── */
+.top{display:flex;flex-direction:column;align-items:center}
+.orn{width:118px;height:11px;color:var(--gold);display:block;margin-bottom:9px;opacity:.9}
+.eyebrow{
+  margin:0;
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:13px;
+  line-height:1.5;
+  letter-spacing:.42em;
+  text-indent:.42em;
+  color:var(--forest-80);
+}
+
+/* ── 가운데: 해금 화보 + 1번 음악 ── */
+.hero{display:flex;flex-direction:column;align-items:center;width:100%}
+.photo{
+  position:relative;
+  margin:16px 0 0;
+  width:min(100%,330px);
+}
+.aura{
+  position:absolute;
+  inset:-9%;
+  z-index:0;
+  border-radius:44%;
+  background:radial-gradient(closest-side,rgba(212,175,102,.62),rgba(212,175,102,.26) 55%,rgba(212,175,102,0) 78%);
+  filter:blur(18px);
+  opacity:0;
+  transform:scale(.96);
+  transition:opacity 1.1s ease;
+  pointer-events:none;
+}
+body.playing .aura{animation:aura 4.8s ease-in-out infinite}
+@keyframes aura{
+  0%,100%{opacity:.38;transform:scale(.97)}
+  50%{opacity:.92;transform:scale(1.06)}
+}
+.mat{
+  position:relative;
+  z-index:1;
+  padding:7px;
+  border-radius:19px;
+  background:linear-gradient(180deg,#FFFEFB,#F6F1E6);
+  border:1px solid rgba(183,154,99,.42);
+  box-shadow:0 20px 40px -20px rgba(30,53,42,.40),0 3px 8px rgba(30,53,42,.07);
+  transition:box-shadow 1.1s ease;
+}
+body.playing .mat{
+  box-shadow:0 20px 40px -20px rgba(30,53,42,.40),0 3px 8px rgba(30,53,42,.07),0 0 0 1px rgba(201,169,106,.30),0 0 34px rgba(201,169,106,.32);
+}
+.mat img{
+  width:100%;
+  height:auto;
+  aspect-ratio:4/3;
+  object-fit:cover;
+  border-radius:12px;
+}
+
+.player{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  width:min(100%,330px);
+  margin-top:20px;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+}
+.play{
+  position:relative;
+  flex:0 0 auto;
+  width:54px;
+  height:54px;
+  border:0;
+  border-radius:50%;
+  background:linear-gradient(180deg,#264234,#1B3127);
+  color:#F8F4E9;
+  cursor:pointer;
+  display:grid;
+  place-items:center;
+  box-shadow:0 10px 20px -10px rgba(30,53,42,.7),inset 0 0 0 1px rgba(214,187,131,.35);
+  transition:transform .2s ease,box-shadow .3s ease;
+  -webkit-appearance:none;appearance:none;padding:0;
+}
+.play:hover{transform:translateY(-1px)}
+.play:active{transform:scale(.96)}
+.play:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.play svg{width:22px;height:22px;fill:currentColor;display:block}
+.play .ico-pause{display:none}
+body.playing .play .ico-play{display:none}
+body.playing .play .ico-pause{display:block}
+.play::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:50%;
+  border:1px solid rgba(197,165,100,.65);
+  opacity:0;
+  pointer-events:none;
+}
+body.playing .play::after{animation:ring 2.9s ease-out infinite}
+@keyframes ring{
+  0%{transform:scale(1);opacity:.6}
+  70%,100%{transform:scale(1.62);opacity:0}
+}
+
+.track{flex:1 1 auto;min-width:0}
+.tmeta{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.tname{
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:12.5px;
+  letter-spacing:.01em;
+  color:var(--forest-80);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.time{
+  flex:0 0 auto;
+  font-size:11px;
+  letter-spacing:.02em;
+  color:var(--gold-deep);
+  font-variant-numeric:tabular-nums;
+}
+.bar{
+  position:relative;
+  margin-top:8px;
+  height:16px;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.bar::before{
+  content:"";
+  position:absolute;
+  left:0;right:0;top:50%;
+  height:3px;
+  margin-top:-1.5px;
+  border-radius:999px;
+  background:rgba(30,53,42,.13);
+}
+.fill{
+  position:absolute;
+  left:0;top:50%;
+  height:3px;
+  width:0%;
+  margin-top:-1.5px;
+  border-radius:999px;
+  background:linear-gradient(90deg,#D2B77C,#B1905A);
+  box-shadow:0 0 6px rgba(201,169,106,0);
+  transition:box-shadow .6s ease;
+}
+body.playing .fill{box-shadow:0 0 8px rgba(201,169,106,.55)}
+.knob{
+  position:absolute;
+  top:50%;
+  left:0%;
+  width:9px;
+  height:9px;
+  margin:-4.5px 0 0 -4.5px;
+  border-radius:50%;
+  background:#B1905A;
+  border:1.5px solid #FBF9F4;
+  box-shadow:0 1px 3px rgba(30,53,42,.3);
+  transition:box-shadow .6s ease;
+}
+body.playing .knob{box-shadow:0 0 0 4px rgba(201,169,106,.20),0 1px 3px rgba(30,53,42,.3)}
+
+/* ── 인사말 ── */
+.message{width:100%;margin-top:22px;text-align:center}
+.greet{
+  margin:0;
+  font-family:var(--serif);
+  font-weight:300;
+  font-size:16px;
+  line-height:2.05;
+  letter-spacing:.005em;
+  color:#243B2F;
+  word-break:keep-all;
+  text-wrap:balance;
+}
+.mbr{display:none}
+@media (max-width:520px){
+  .mbr{display:inline}
+}
+.sign{
+  margin:12px 0 0;
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:13.5px;
+  letter-spacing:.08em;
+  color:var(--gold-deep);
+}
+
+/* ── 홈페이지 링크 하나 ── */
+.home{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  margin-top:24px;
+  padding:13px 25px 13px 29px;
+  border-radius:999px;
+  background:var(--forest);
+  color:#F8F4E9;
+  text-decoration:none;
+  font-family:var(--latin);
+  font-weight:400;
+  font-size:15px;
+  letter-spacing:.07em;
+  line-height:1;
+  box-shadow:0 14px 26px -15px rgba(30,53,42,.8);
+  transition:transform .25s ease,background .25s ease,box-shadow .25s ease;
+}
+.home .arr{
+  font-family:var(--sans);
+  font-size:14px;
+  line-height:1;
+  opacity:.78;
+  transform:translateY(-.5px);
+  transition:transform .25s ease;
+}
+.home:hover{background:#25402F;transform:translateY(-1px);box-shadow:0 16px 28px -14px rgba(30,53,42,.8)}
+.home:hover .arr{transform:translate(3px,-1px)}
+.home:active{transform:scale(.98)}
+.home:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+
+/* ── 데스크톱: 따뜻한 배경 위에 놓인 카드 ── */
+@media (min-width:760px) and (min-height:700px){
+  .stage{
+    padding:36px;
+    background-color:#ECE4D4;
+    background-image:
+      radial-gradient(80% 70% at 50% 30%,rgba(255,252,244,.9),rgba(255,252,244,0) 70%),
+      radial-gradient(60% 50% at 85% 90%,rgba(197,170,120,.25),rgba(197,170,120,0) 70%);
+  }
+  .card{
+    width:452px;
+    min-height:0;
+    padding:38px 36px 34px;
+    border-radius:26px;
+    border:1px solid rgba(183,154,99,.5);
+    box-shadow:0 34px 70px -30px rgba(30,53,42,.42),0 2px 5px rgba(30,53,42,.06);
+  }
+  .card::before{inset:9px;border-radius:18px}
+  .photo{width:min(100%,330px);margin-top:22px}
+  .player{margin-top:20px}
+  .message{margin-top:22px}
+  .home{margin-top:24px}
+}
+/* 아주 낮은 화면(구형 폰)에서도 한 화면에 */
+@media (max-height:700px){
+  .card{justify-content:flex-start;gap:0}
+  .orn{margin-bottom:6px}
+  .photo{margin-top:10px;width:min(100%,270px)}
+  .player{margin-top:14px;width:min(100%,270px)}
+  .message{margin-top:16px}
+  .greet{font-size:15px;line-height:1.9}
+  .sign{margin-top:8px}
+  .home{margin-top:18px}
+}
+@media (prefers-reduced-motion:reduce){
+  body.playing .aura{animation:none;opacity:.5;transform:none}
+  body.playing .play::after{animation:none}
+}
+</style>
+</head>
+<body oncontextmenu="return false">
+
+<main class="stage">
+  <article class="card" aria-labelledby="greet-title">
+
+    <header class="top">
+      <svg class="orn" viewBox="0 0 140 12" fill="none" aria-hidden="true">
+        <path d="M0 6h52" stroke="currentColor" stroke-width="1" opacity=".55"/>
+        <path d="M88 6h52" stroke="currentColor" stroke-width="1" opacity=".55"/>
+        <path d="M70 1.2 75 6l-5 4.8L65 6z" stroke="currentColor" stroke-width="1"/>
+        <circle cx="58" cy="6" r="1.5" fill="currentColor" opacity=".75"/>
+        <circle cx="82" cy="6" r="1.5" fill="currentColor" opacity=".75"/>
+      </svg>
+      <p class="eyebrow" id="greet-title">2027 새해 인사</p>
+    </header>
+
+    <div class="hero">
+      <figure class="photo">
+        <span class="aura" aria-hidden="true"></span>
+        <div class="mat">
+          <img src="../music/haegeum-portrait.jpg" alt="해금을 들고 고요히 활을 올린 모습 — 휘림(暉林) 송지수" width="1280" height="960" fetchpriority="high" decoding="async" draggable="false" oncontextmenu="return false">
+        </div>
+      </figure>
+
+      <div class="player">
+        <button class="play" id="playBtn" type="button" aria-label="빛이 수풀에 내려앉는 소리 재생" aria-pressed="false">
+          <svg class="ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 5.7v12.6c0 .55.6.88 1.06.58l9.5-6.3c.42-.28.42-.9 0-1.18l-9.5-6.3c-.46-.3-1.06.03-1.06.58z"/></svg>
+          <svg class="ico-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5.5" width="3.5" height="13" rx="1.2"/><rect x="13.5" y="5.5" width="3.5" height="13" rx="1.2"/></svg>
+        </button>
+        <div class="track">
+          <div class="tmeta">
+            <span class="tname">빛이 수풀에 내려앉는 소리</span>
+            <span class="time" id="time">0:00 / 2:57</span>
+          </div>
+          <div class="bar" id="bar" aria-hidden="true">
+            <span class="fill" id="fill"></span>
+            <span class="knob" id="knob"></span>
+          </div>
+        </div>
+      </div>
+      <audio id="audio" preload="metadata" src="../music/whirim-healing-melody.mp3" controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture disableremoteplayback draggable="false" oncontextmenu="return false">
+        이 브라우저는 오디오 재생을 지원하지 않습니다.
+      </audio>
+    </div>
+
+    <div class="message">
+      <p class="greet">2026년 한 해 정말 애쓰셨습니다.<br>새해에는 늘 건강하시고,<br>바라시는 모든 일이 <br class="mbr">따뜻하게 이루어지시길 바랍니다.</p>
+      <p class="sign">— 휘림(暉林) 송지수 드림</p>
+    </div>
+
+    <a class="home" href="https://whirim.com/" aria-label="휘림 홈페이지 whirim.com 방문">whirim.com <span class="arr" aria-hidden="true">→</span></a>
+
+  </article>
+</main>
+
+<script>
+(function(){
+  var audio = document.getElementById('audio');
+  var btn = document.getElementById('playBtn');
+  var bar = document.getElementById('bar');
+  var fill = document.getElementById('fill');
+  var knob = document.getElementById('knob');
+  var timeEl = document.getElementById('time');
+  var body = document.body;
+  var DEFAULT_DUR = 177; /* 2분 57초 */
+
+  function duration(){
+    var d = audio.duration;
+    return (isFinite(d) && d > 0) ? d : DEFAULT_DUR;
+  }
+  function fmt(s){
+    s = Math.max(0, Math.floor(s || 0));
+    return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2);
+  }
+  function paint(){
+    var d = duration();
+    var c = audio.currentTime || 0;
+    var p = Math.max(0, Math.min(1, c / d));
+    fill.style.width = (p * 100) + '%';
+    knob.style.left = (p * 100) + '%';
+    timeEl.textContent = fmt(c) + ' / ' + fmt(d);
+  }
+  function setPlaying(on){
+    body.classList.toggle('playing', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.setAttribute('aria-label', on ? '빛이 수풀에 내려앉는 소리 일시정지' : '빛이 수풀에 내려앉는 소리 재생');
+  }
+
+  btn.addEventListener('click', function(){
+    if(audio.paused){
+      var pr = audio.play();
+      if(pr && pr.catch){
+        pr.catch(function(){
+          setPlaying(false);
+          timeEl.textContent = '다시 한 번 눌러 주세요';
+        });
+      }
+    } else {
+      audio.pause();
+    }
+  });
+
+  audio.addEventListener('play', function(){ setPlaying(true); });
+  audio.addEventListener('pause', function(){ setPlaying(false); });
+  audio.addEventListener('ended', function(){
+    setPlaying(false);
+    try { audio.currentTime = 0; } catch(err){}
+    paint();
+  });
+  audio.addEventListener('timeupdate', paint);
+  audio.addEventListener('loadedmetadata', paint);
+  audio.addEventListener('durationchange', paint);
+
+  bar.addEventListener('click', function(e){
+    var r = bar.getBoundingClientRect();
+    if(!r.width) return;
+    var p = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+    try { audio.currentTime = p * duration(); paint(); } catch(err){}
+  });
+
+  paint();
+})();
+</script>
+</body>
+</html>
