@@ -482,9 +482,29 @@ audio{
 .ply-audio{position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
 .seasons-note{display:flex;align-items:center;justify-content:center;gap:.55rem;margin:clamp(1.3rem,4vw,1.8rem) auto 0;font-family:var(--serif);font-weight:300;font-size:clamp(.78rem,2.3vw,.88rem);letter-spacing:.06em;line-height:1.7;color:var(--forest-70);text-align:center;word-break:keep-all}
 .seasons-note .dot{display:inline-block;flex:0 0 auto;width:5px;height:5px;border-radius:50%;background:var(--gold)}
+
+/* grand piano editorial plate — 사계 · 겨울 */
+.piano-plate{margin:clamp(1.7rem,5vw,2.5rem) auto 0;max-width:920px}
+.piano-frame{
+  position:relative;padding:clamp(6px,1.1vw,10px);
+  border:1px solid var(--gold-line);border-radius:30px;
+  background:linear-gradient(180deg,rgba(255,254,250,.82),rgba(247,242,232,.56));
+  box-shadow:0 34px 60px -46px rgba(30,53,42,.5),inset 0 1px 0 rgba(255,255,255,.85);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+}
+.piano-shot{position:relative;overflow:hidden;aspect-ratio:16/10;border-radius:22px;background:rgba(247,242,232,.7)}
+.piano-shot img{
+  display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%;
+  -webkit-user-drag:none;user-drag:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+}
+.piano-plate .art-cap{letter-spacing:.16em}
 @media(max-width:680px){
   .season-grid{grid-template-columns:1fr;gap:1rem}
   .season{border-radius:22px}
+  .piano-frame{border-radius:22px;padding:5px}
+  .piano-shot{border-radius:18px}
+  .piano-plate .art-cap{letter-spacing:.12em}
 }
 @media(prefers-reduced-motion:reduce){
   .player .ply,.ply-range::-webkit-slider-thumb{transition:none}
@@ -841,6 +861,15 @@ audio{
     </div>
 
     <p class="seasons-note"><span class="dot" aria-hidden="true"></span>네 곡 모두 전곡을 바로 감상하실 수 있습니다 — 책 《暉林》 속 QR 코드로도 이어집니다</p>
+
+    <figure class="piano-plate">
+      <div class="piano-frame" oncontextmenu="return false">
+        <div class="piano-shot">
+          <img src="jisu-grand-piano.jpg" alt="햇살 드는 밝은 음악실, 창가 올리브 곁 투명한 그랜드 피아노 앞에 앉아 연주하는 모습" width="1280" height="800" loading="lazy" decoding="async" draggable="false" oncontextmenu="return false">
+        </div>
+      </div>
+      <figcaption class="art-cap">그랜드 피아노 — 겨울 · 눈 위의 금빛</figcaption>
+    </figure>
   </section>
 
   <section class="love" aria-labelledby="love-title">
