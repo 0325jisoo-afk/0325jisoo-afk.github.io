@@ -130,6 +130,8 @@ button{font:inherit;color:inherit}
 }
 .nav a:hover,.nav a:focus-visible{color:var(--char)}
 .nav a:hover::after,.nav a:focus-visible::after{transform:scaleX(1)}
+.nav a .nav-ext{display:inline-block;margin-left:.12em;font-family:var(--latin);font-size:.72em;line-height:1;color:#B79A63;transform:translateY(-.08em);transition:transform .3s,color .3s}
+.nav a:hover .nav-ext,.nav a:focus-visible .nav-ext{color:var(--sage);transform:translate(.1em,-.18em)}
 
 /* ── 언어 전환 KO | EN ─────────────────────────────── */
 .lang{
@@ -736,6 +738,19 @@ section{position:relative}
   transition:background .3s,color .3s,border-color .3s;
 }
 .showcase-go .arw{font-family:var(--latin);font-size:.95rem;line-height:1;color:#B79A63;transition:transform .3s}
+.showcase-more{display:flex;justify-content:center;margin:clamp(2.2rem,4.6vw,3rem) 0 0}
+.showcase-more a{
+  display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:48px;max-width:100%;
+  padding:.72rem 1.55rem;border:1px solid #1E352A;border-radius:999px;
+  background:rgba(255,255,255,.55);
+  font-family:var(--serif);font-weight:500;font-size:.9rem;line-height:1.5;letter-spacing:.08em;
+  color:#1E352A;text-align:center;word-break:keep-all;
+  transition:background .3s,color .3s,border-color .3s;
+}
+.showcase-more a .arw{font-family:var(--latin);font-size:1rem;line-height:1;color:#B79A63;transition:transform .3s,color .3s}
+.showcase-more a:hover,.showcase-more a:focus-visible{background:#1E352A;color:#F7F2E8;border-color:#1E352A}
+.showcase-more a:hover .arw,.showcase-more a:focus-visible .arw{color:#E4C98F;transform:translateX(3px)}
+.showcase-more a:focus-visible{outline:2px solid #B79A63;outline-offset:4px}
 
 /* ── 푸터 ─────────────────────────────────────────── */
 .footer{
@@ -953,6 +968,7 @@ body.cert-open{overflow:hidden}
       <a href="#lab">연구실</a>
       <a href="/book/">도서</a>
       <a href="/music/">치유 선율</a>
+      <a href="https://pickle.com/s/HMPunDzwho9gReI36czlJA" target="_blank" rel="noopener" aria-label="황후편백 · 휘림 공식 쇼룸 (새 창)">쇼룸 <span class="nav-ext" aria-hidden="true">↗</span></a>
     </nav>
     <div class="lang" role="group" aria-label="언어 선택 Language">
       <a href="/" hreflang="ko" lang="ko" aria-current="page">KO</a>
@@ -1210,6 +1226,7 @@ body.cert-open{overflow:hidden}
             <p class="shop-cap">공식 채널에서 만나보세요</p>
             <div class="btn-row">
               <a class="btn btn-dark" href="https://smartstore.naver.com/whirimdr">스마트스토어 <span class="arw">→</span></a>
+              <a class="btn" href="https://pickle.com/s/HMPunDzwho9gReI36czlJA" target="_blank" rel="noopener">공식 쇼룸 · 사진·영상 보기 <span class="arw">→</span></a>
               <a class="btn" href="https://blog.naver.com/0325jisoo">네이버 블로그 <span class="arw">→</span></a>
               <a class="btn" href="https://www.instagram.com/songjisu0325/">인스타그램 <span class="arw">→</span></a>
               <a class="btn" href="https://www.facebook.com/profile.php?id=61596955076268">페이스북 <span class="arw">→</span></a>
@@ -1543,6 +1560,10 @@ body.cert-open{overflow:hidden}
           <span class="showcase-go">감상실로 <span class="arw" aria-hidden="true">→</span></span>
         </a>
       </div>
+
+      <p class="showcase-more rv">
+        <a href="https://pickle.com/s/HMPunDzwho9gReI36czlJA" target="_blank" rel="noopener" aria-label="황후편백 · 휘림 공식 쇼룸 — 사진·영상 보기 (새 창)">공식 쇼룸 · 사진·영상 보기 <span class="arw" aria-hidden="true">→</span></a>
+      </p>
     </div>
   </section>
 
@@ -1594,9 +1615,10 @@ body.cert-open{overflow:hidden}
       <p class="f-wordmark">WHIRIM&nbsp;Dr.</p>
     </div>
 
-    <nav class="f-feature" aria-label="휘림 도서와 치유 선율">
+    <nav class="f-feature" aria-label="휘림 도서와 치유 선율, 공식 쇼룸">
       <a href="/book/"><span class="k">도서</span><span class="t">《暉林, 빛이 수풀에 내려앉다》</span></a>
       <a href="/music/"><span class="k">치유 선율</span><span class="t">빛이 수풀에 내려앉는 소리</span></a>
+      <a href="https://pickle.com/s/HMPunDzwho9gReI36czlJA" target="_blank" rel="noopener"><span class="k">공식 쇼룸</span><span class="t">황후편백 · 휘림 사진·영상</span></a>
     </nav>
 
     <p class="f-copy">
