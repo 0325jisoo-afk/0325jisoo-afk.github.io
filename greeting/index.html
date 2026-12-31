@@ -168,7 +168,7 @@ img{display:block;max-width:100%;-webkit-user-drag:none;user-drag:none;-webkit-u
   color:var(--forest-80);
 }
 
-/* ── 가운데: 해금 화보 + 1번 음악 ── */
+/* ── 가운데: 해금 화보 + 해금 치유곡 ── */
 .hero{display:flex;flex-direction:column;align-items:center;width:100%}
 .photo{
   position:relative;
@@ -444,14 +444,14 @@ body.playing .knob{box-shadow:0 0 0 4px rgba(201,169,106,.20),0 1px 3px rgba(30,
       </figure>
 
       <div class="player">
-        <button class="play" id="playBtn" type="button" aria-label="빛이 수풀에 내려앉는 소리 재생" aria-pressed="false">
+        <button class="play" id="playBtn" type="button" aria-label="바람이 머무는 줄 재생" aria-pressed="false">
           <svg class="ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 5.7v12.6c0 .55.6.88 1.06.58l9.5-6.3c.42-.28.42-.9 0-1.18l-9.5-6.3c-.46-.3-1.06.03-1.06.58z"/></svg>
           <svg class="ico-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5.5" width="3.5" height="13" rx="1.2"/><rect x="13.5" y="5.5" width="3.5" height="13" rx="1.2"/></svg>
         </button>
         <div class="track">
           <div class="tmeta">
-            <span class="tname">빛이 수풀에 내려앉는 소리</span>
-            <span class="time" id="time">0:00 / 2:57</span>
+            <span class="tname">바람이 머무는 줄</span>
+            <span class="time" id="time">0:00 / 3:00</span>
           </div>
           <div class="bar" id="bar" aria-hidden="true">
             <span class="fill" id="fill"></span>
@@ -459,7 +459,7 @@ body.playing .knob{box-shadow:0 0 0 4px rgba(201,169,106,.20),0 1px 3px rgba(30,
           </div>
         </div>
       </div>
-      <audio id="audio" preload="metadata" src="../music/whirim-healing-melody.mp3" controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture disableremoteplayback draggable="false" oncontextmenu="return false">
+      <audio id="audio" preload="metadata" src="../music/whirim-haegeum-melody.mp3" controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture disableremoteplayback draggable="false" oncontextmenu="return false">
         이 브라우저는 오디오 재생을 지원하지 않습니다.
       </audio>
     </div>
@@ -483,7 +483,7 @@ body.playing .knob{box-shadow:0 0 0 4px rgba(201,169,106,.20),0 1px 3px rgba(30,
   var knob = document.getElementById('knob');
   var timeEl = document.getElementById('time');
   var body = document.body;
-  var DEFAULT_DUR = 177; /* 2분 57초 */
+  var DEFAULT_DUR = 180; /* 3분 00초 */
 
   function duration(){
     var d = audio.duration;
@@ -504,7 +504,7 @@ body.playing .knob{box-shadow:0 0 0 4px rgba(201,169,106,.20),0 1px 3px rgba(30,
   function setPlaying(on){
     body.classList.toggle('playing', on);
     btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    btn.setAttribute('aria-label', on ? '빛이 수풀에 내려앉는 소리 일시정지' : '빛이 수풀에 내려앉는 소리 재생');
+    btn.setAttribute('aria-label', on ? '바람이 머무는 줄 일시정지' : '바람이 머무는 줄 재생');
   }
 
   btn.addEventListener('click', function(){
